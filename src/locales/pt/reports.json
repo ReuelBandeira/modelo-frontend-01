@@ -1,0 +1,37 @@
+{
+  "header": {
+    "title": "Relatórios",
+    "subTitle": "Relatórios"
+  },
+  "emptyState": {
+    "notData": {
+      "title": "Para acessar os dados, selecione o tipo de relatório",
+      "description": "Escolha um relatório para exibir informações e habilitar a exportação"
+    },
+    "notFound": {
+      "title": "Para acessar os dados, selecione o tipo de relatório",
+      "description": "Escolha um relatório para exibir informações e habilitar a exportação"
+    }
+  },
+  "filter": {
+    "options": {
+      "cronoBu": "Cronoanálise por BU",
+      "cronoResponsible": "Cronoanálise por Responsável",
+      "lobCondition": "Quantidade de LOB por condição",
+      "conditionLobBu": "Condição LOB por BU"
+    },
+    "center": "Centro",
+    "type": "Tipo de relatório",
+    "status": {
+      "approved": "Aprovado",
+      "pending": "Pendente"
+    },
+    "all": "Todos"
+  },
+  "fileName": {
+    "cronoBu": "cronoanalise_bu",
+    "cronoResponsible": "cronoanalise_responsavel",
+    "lobCondition": "lob_condicao",
+    "conditionLobBu": "condicao_lob_bu"
+  }
+}

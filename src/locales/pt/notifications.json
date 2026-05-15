@@ -1,0 +1,119 @@
+{
+  "header": {
+    "project": "Notificações",
+    "title": "Lista de notificações",
+    "button": "Nova notificação"
+  },
+  "emptyState": {
+    "noRegistered": {
+      "title": "Nenhuma notificação disponível",
+      "description": "Para começar os cadastros, clique no botão abaixo",
+      "button": "Nova notificação"
+    },
+    "notFound": {
+      "title": "Sem resultados para essa busca",
+      "description": "Realize uma nova busca no campo de pesquisa acima."
+    }
+  },
+  "filters": {
+    "form": {
+      "fields": {
+        "module": "Módulo",
+        "status": "Status da notificação"
+      },
+      "labels": {
+        "filter": "Filtro",
+        "search": "Pesquisar",
+        "module": "Selecione um módulo"
+      }
+    }
+  },
+  "alerts": {
+    "success": {
+      "create": "Notificação criada com sucesso!",
+      "edit": "Notificação editada com sucesso!"
+    },
+    "inactivate": {
+      "title": "Inativar notificação?",
+      "description": "Este item ficará indisponível para seleção em outros cadastros que necessitem dele. Deseja continuar?"
+    },
+    "activate": {
+      "title": "Ativar notificação?",
+      "description": "Este item ficará disponível para seleção em outros cadastros compatíveis com ele. Deseja continuar?"
+    },
+    "status": {
+      "inactivated": "Notificação inativado com sucesso!",
+      "activated": "Notificação ativado com sucesso!"
+    },
+    "associated": {
+      "title": "Status já associado",
+      "description": "Já existe uma notificação vinculada a este status. Se você continuar, a notificação atual será substituída pela nova."
+    }
+  },
+  "modals": {
+    "form": {
+      "moduleLabel": "Módulo",
+      "statusLabel": "Status",
+      "typeLabel": "Tipo de notificação",
+      "receivingGroupLabel": "Grupo de recebimento",
+      "titleLabel": "Título da notificação",
+      "textLabel": "Texto da notificação"
+    },
+    "create": {
+      "title": "Nova notificação"
+    },
+    "edit": {
+      "titleEdit": "Editar notificação",
+      "titlePreview": "Visualizar notificação"
+    },
+    "notificationTypes": {
+      "withoutGroup": "Sem grupo associado",
+      "withGroup": "Com grupo associado"
+    }
+  },
+  "table": {
+    "headers": {
+      "module": "Módulo",
+      "status": "Status da notificação",
+      "actions": "Ações"
+    },
+    "actions": {
+      "visualize": "Visualizar",
+      "edit": "Editar",
+      "activate": "Ativar",
+      "deactivate": "Inativar"
+    }
+  },
+  "validations": {
+    "form": {
+      "required": "Campo obrigatório",
+      "minLength": "Digite pelo menos 3 caracteres",
+      "duplicated": "Notificação já registrada",
+      "receivingGroupRequired": "Selecione pelo menos um grupo de recebimento"
+    },
+    "filter": {
+      "notificationRequired": "Notificação é obrigatória",
+      "statusRequired": "Status é obrigatório"
+    }
+  },
+  "status": {
+    "active": "Ativo",
+    "inactive": "Inativo"
+  },
+  "button": {
+    "replace": "Substituir notificação"
+  },
+  "globalNotification": {
+    "title": "Notificações",
+    "tabAll": "Todos",
+    "tabRecent": "Recentes",
+    "empty": "Nenhuma mensagem disponível"
+  },
+  "modules": {
+    "default": "Módulo",
+    "chronoanalysis": "Cronoanálise",
+    "accessControl": "Controle de acesso",
+    "generalRegistrations": "Cadastros gerais",
+    "productionConfiguration": "Configuração de produção"
+  }
+}

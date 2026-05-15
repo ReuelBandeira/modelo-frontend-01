@@ -1,0 +1,113 @@
+{
+  "header": {
+    "title": "Cronoanálise",
+    "subTitle": "Visualizar avaliação do estudo",
+    "name": "Visualizar avaliação do estudo",
+    "name2": "Resultado da cronoanálise",
+    "idCron": "ID da cronoánalise:"
+  },
+  "data": {
+    "title": "Dados da solicitação"
+  },
+  "table": {
+    "branch": "Centro",
+    "productCode": "Produto principal",
+    "workInstruction": "Instrução de trabalho",
+    "responsible": "Responsável pela coleta",
+    "owner": "Responsável pela solicitação",
+    "validation": "Responsável pela avaliação",
+    "validationDate": "Data da avaliação",
+    "deadline": "Data limite"
+  },
+  "summaryChronoanalysis": {
+    "title": "Resumo da cronoanálise"
+  },
+  "graphics": {
+    "title": "Gráficos",
+    "averageSTDTime": {
+      "title": "STD Time x Média STD Time"
+    },
+    "time": {
+      "title": "Tempo",
+      "average": "Média (s)",
+      "postQuantity": "Quantidade de posto",
+      "totals": "Tempo total de operação"
+    },
+    "inefficiency": {
+      "idleness": "Ociosidade",
+      "inefficiency": "Ineficiência"
+    },
+    "gbo": {
+      "title": "GBO - Balanceamento operacional",
+      "idleness": "Ociosidade",
+      "avnav": "Operação AV/NAV",
+      "crono": "Operação Cronoanálise"
+    },
+    "yamazumi": {
+      "yAxis": "Gráfico Yamazumi",
+      "legend": {
+        "av": "AV - Agrega valor",
+        "nav": "NAV - Não agrega valor",
+        "waste": "Desperdício",
+        "cron": "Operação cronoanálise"
+      },
+      "tooltip": {
+        "title": "Dados do posto"
+      }
+    },
+    "button": {
+      "cancel": "Cancelar",
+      "approve": "Aprovar",
+      "disapprove": "Reprovar",
+      "viewCollectionData": "Ver dados da coleta",
+      "closed": "Fechar"
+    },
+    "dispersion": "Dispersão"
+  },
+  "dataCollect": {
+    "post": "Posto",
+    "collectDetail": "Detalhes da coleta",
+    "summaries": {
+      "max": "Máximo",
+      "min": "Mínimo",
+      "amplitude": "Amplitude",
+      "devPad": "Desvio padrão",
+      "media": "Média"
+    },
+    "calcs": {
+      "averageTime": "Tempo médio",
+      "lineHc": "HC de linha",
+      "numberPosts": "Quantidade de postos",
+      "efficiency": "Eficiência",
+      "standardizedTime": "Tempo normalizado",
+      "frequency": "Frequência"
+    }
+  },
+  "alerts": {
+    "approve": {
+      "title": "Aprovar o estudo?",
+      "description": "Todas as informações da cronoanálise foram revisadas e estão prontas para aprovação. Você deseja aprovar a cronoanálise?"
+    },
+    "disapprove": {
+      "title": "Reprovar o estudo?",
+      "description": "Todas as informações da cronoanálise foram revisadas e estão prontas para reprovação. Você deseja reprovar a cronoanálise?"
+    }
+  },
+  "modal": {
+    "disapproveTitle": "Reprovação do estudo",
+    "approveTitle": "Aprovação do estudo",
+    "lobBelow": "Estou ciente que o estudo possui LOB abaixo de 85%.",
+    "amplitudeAbove": "Estou ciente que o estudo possui amplitude maior que 3 segundos.",
+    "disapprove": {
+      "changeCollector": "Altere o coletor abaixo:",
+      "deadline": "Selecionar data limite"
+    }
+  },
+  "toasts": {
+    "approve": "Estudo da cronoanálise foi aprovada com sucesso!",
+    "disapprove": "Estudo da cronoanálise foi reprovada com sucesso!"
+  },
+  "export": {
+    "description": "Documento gerado automaticamente a partir de informações disponíveis no sistema Nexus."
+  }
+}

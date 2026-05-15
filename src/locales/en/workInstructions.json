@@ -1,0 +1,145 @@
+{
+  "header": {
+    "breadcrumb": {
+      "previous": "Work instruction",
+      "current": "New work instruction"
+    },
+    "editTitle": "Review work instruction",
+    "createTitle": "New work instruction",
+    "viewTitle": "View work instructions",
+    "listTitle": "List of work instructions",
+    "tags": {
+      "active": "Current",
+      "inactive": "Obsolete"
+    },
+    "actions": {
+      "create": "New work instruction"
+    }
+  },
+  "emptyState": {
+    "noRegistered": {
+      "title": "No work instructions available",
+      "description": "To start the workflow, click on the button below",
+      "button": "New work instruction"
+    }
+  },
+  "data": {
+    "title": "Instruction data",
+    "labels": {
+      "product": "Main product",
+      "secondaryProduct": "Secondary products",
+      "documentNumber": "Document number",
+      "reviewNumber": "Revision number",
+      "lineType": "Work center line",
+      "description": "Description",
+      "clearProduct": "Clean filter"
+    },
+    "validations": {
+      "required": "Required field",
+      "duplicated": "The review number is already registered",
+      "revision": "There is a recent review for this IT",
+      "minRevision": "The revision number cannot be lower than the previous one"
+    }
+  },
+  "workstations": {
+    "title": "Workstations",
+    "description": "Add detailed workstations to ensure that the process is carried out correctly.",
+    "table": {
+      "empty": {
+        "start": "Adicione to",
+        "startBold": "minimum 1 post",
+        "end": "in the field above."
+      },
+      "noWorkInstations": {
+        "start": "No workstations ",
+        "startBold": "workstations",
+        "end": "registered at the moment."
+      },
+      "headers": {
+        "hcSupport": {
+          "title": "Headcount",
+          "monitor": "Monitor",
+          "support": "Support",
+          "lineSupply": "Supply line",
+          "areaKit": "Kit area",
+          "totalLineHc": "Total line HC",
+          "totalHc": "Total HC"
+        },
+        "position": "Position",
+        "activity": "Activity",
+        "description": "Description",
+        "efficiency": "Efficiency",
+        "lineHc": "Line HC",
+        "hc": "HC",
+        "frequency": "Number of posts",
+        "actions": "Actions"
+      },
+      "tooltips": {
+        "exclude": "Delete",
+        "save": "Save",
+        "duplicate": "Duplicate",
+        "edit": "Edit",
+        "addStation": "Add post"
+      },
+      "validations": {
+        "fieldsRequired": "Required fields",
+        "required": "Required field"
+      }
+    }
+  },
+  "list": {
+    "filters": {
+      "filter": "Filter",
+      "search": "Search",
+      "status": "Select a status"
+    },
+    "table": {
+      "headers": {
+        "mainProduct": "Main product",
+        "secondProduct": "Secondary products",
+        "product": "Product",
+        "documentNumber": "Document number",
+        "ITReview": "IT Review",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "actions": {
+        "review": "Review",
+        "view": "View",
+        "edit": "Edit"
+      }
+    }
+  },
+  "alerts": {
+    "exclude": {
+      "title": "Delete post?",
+      "description": "All information will be deleted. Would you like to continue?"
+    },
+    "exit": {
+      "title": "Exit without saving?",
+      "description": "All edits made will be deleted. Would you like to continue?"
+    },
+    "revision": {
+      "title": "The previous revision will become obsolete",
+      "description": "Do you want to continue?"
+    },
+    "edit": {
+      "title": "Confirm changes?",
+      "description": "All approved and ongoing studies will be updated with these changes. Would you like to continue?"
+    },
+    "duplicate": {
+      "title": "Duplicate work instructions?",
+      "description": "The data from the selected work instruction will be duplicated for a new instruction. Would you like to continue?"
+    },
+    "confirmEdit": "Yes, continue change"
+  },
+  "notifications": {
+    "successCreate": "Work instruction created successfully",
+    "successEdit": "Work instruction successfully edited",
+    "requiredFields": "There are required fields that are not filled in",
+    "reviewDuplicated": "The review number is already registered"
+  },
+  "feedbacks": {
+    "noOptions": "No results found"
+  }
+}

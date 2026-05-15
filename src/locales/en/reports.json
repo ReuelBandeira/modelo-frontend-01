@@ -1,0 +1,37 @@
+{
+  "header": {
+    "title": "Reports",
+    "subTitle": "Reports"
+  },
+  "emptyState": {
+    "notData": {
+      "title": "To access the data, select the report type",
+      "description": "Choose a report to display information and enable export"
+    },
+    "notFound": {
+      "title": "To access the data, select the report type",
+      "description": "Choose a report to display information and enable export"
+    }
+  },
+  "filter": {
+    "options": {
+      "cronoBu": "Chronoanalysis by BU",
+      "cronoResponsible": "Chronoanalysis by Responsible",
+      "lobCondition": "LOB quantity by condition",
+      "conditionLobBu": "LOB condition by BU"
+    },
+    "center": "Center",
+    "type": "Type of report",
+    "status": {
+      "approved": "Approved",
+      "pending": "Pending"
+    },
+    "all": "All"
+  },
+  "fileName": {
+    "cronoBu": "chronoanalysis_bu",
+    "cronoResponsible": "chronoanalysis_responsible",
+    "lobCondition": "lob_condition",
+    "conditionLobBu": "condition_lob_bu"
+  }
+}

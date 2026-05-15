@@ -1,0 +1,113 @@
+{
+  "header": {
+    "title": "Chronoanalysis",
+    "subTitle": "View study evaluation",
+    "name": "View study evaluation",
+    "name2": "Chronoanalysis result",
+    "idCron": "Chronoanalysis ID:"
+  },
+  "data": {
+    "title": "Request data"
+  },
+  "table": {
+    "branch": "Center",
+    "productCode": "Main product",
+    "workInstruction": "Work instruction",
+    "responsible": "Responsible for collection",
+    "owner": "Responsible for request",
+    "validation": "Responsible for evaluation",
+    "validationDate": "Evaluation date",
+    "deadline": "Deadline"
+  },
+  "summaryChronoanalysis": {
+    "title": "Summary of chronoanalysis"
+  },
+  "graphics": {
+    "title": "Graphics",
+    "averageSTDTime": {
+      "title": "STD Time x Average STD Time"
+    },
+    "time": {
+      "title": "Time",
+      "average": "Average (s)",
+      "postQuantity": "Post quantity",
+      "totals": "Total operating time"
+    },
+     "inefficiency": {
+      "idleness": "Idleness",
+      "inefficiency": "Inefficiency"
+    },
+    "gbo": {
+      "title": "GBO - Operational Balancing",
+      "idleness": "Idleness",
+      "avnav": "AV/NAV Operation",
+      "crono": "Operation Chronoanalysis"
+    },
+    "yamazumi": {
+      "yAxis": "Yamazumi graph",
+      "legend": {
+        "av": "AV - Adds value",
+        "nav": "NAV - Does not add value",
+        "waste": "Waste",
+        "cron": "Chronoanalysis operation"
+      },
+      "tooltip": {
+        "title": "Post data"
+      }
+    },
+    "button": {
+      "cancel": "Cancel",
+      "approve": "Approve",
+      "disapprove": "Reject",
+      "viewCollectionData": "View collection data",
+      "closed": "Close"
+    },
+    "dispersion": "Dispersion"
+  },
+  "dataCollect": {
+    "post": "Post",
+    "collectDetail": "Collect details",
+    "summaries": {
+      "max": "Maximum",
+      "min": "Minimum",
+      "amplitude": "Range",
+      "devPad": "Standard deviation",
+      "media": "Average"
+    },
+    "calcs": {
+      "averageTime": "Average time",
+      "lineHc": "Line HC",
+      "numberPosts": "Number of posts",
+      "efficiency": "Efficiency",
+      "standardizedTime": "Normalized time",
+      "frequency": "Frequency"
+    }
+  },
+  "alerts": {
+    "approve": {
+      "title": "Approve the study?",
+      "description": "All the information in the chronoanalysis has been reviewed and is ready for approval. Do you want to approve the chronoanalysis?"
+    },
+    "disapprove": {
+      "title": "Fail the study?",
+      "description": "All the information in the chronoanalysis has been reviewed and is ready for disapprove. Do you want to fail the chronoanalysis?"
+    }
+  },
+  "modal": {
+    "disapproveTitle": "Rejection of the study",
+    "approveTitle": "Approval of the study",
+    "lobBelow": "I am aware that the study has a LOB below 85%.",
+    "amplitudeAbove": "I am aware that the study has an amplitude greater than 3 seconds.",
+    "disapprove": {
+      "changeCollector": "Change the collector below:",
+      "deadline": "Select deadline"
+    }
+  },
+  "toasts": {
+    "approve": "Chronoanalysis study successfully approved!",
+    "disapprove": "Chronoanalysis study successfully failed!"
+  },
+  "export": {
+    "description": "Document generated automatically from information available in the Nexus system."
+  }
+}

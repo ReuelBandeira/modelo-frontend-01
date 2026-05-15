@@ -1,0 +1,40 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body,
+html,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Para navegadores WebKit (Chrome, Edge, Safari) */
+/* ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b0b0b0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #555555;
+} */

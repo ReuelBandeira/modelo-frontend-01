@@ -1,0 +1,10 @@
+{
+  "headerPendencys": {
+    "title": "Chronoanalysis",
+    "subTitle": "My pendency"
+  },
+  "noPendencysRegistered": {
+    "title": "No pending items available!",
+    "description": "All items have been resolved successfully."
+  }
+}

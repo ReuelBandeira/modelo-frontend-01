@@ -1,0 +1,386 @@
+{
+  "title": "Realizar AV/NAV",
+  "list": {
+    "header": {
+      "name": "AV/NAVs",
+      "title": "Lista de AV/NAVs"
+    },
+    "headerPendencys": {
+      "name": "AV/NAVs",
+      "title": "Minhas pendências"
+    },
+    "empty": {
+      "none":"Nenhuma AV/NAV disponível",
+      "description": "Você pode realizar uma AV/NAV a partir de uma Cronoanálise aprovada no Menu Cronoanálise."
+    },
+    "table": {
+      "idCrono": "ID da cronoanálise",
+      "idAvNav": "ID da AV/NAV",
+      "workInstruction": "Instrução de trabalho",
+      "post": "Posto",
+      "responsible": "Responsável",
+      "createAt": "Data de criação",
+      "actionPlan": "Plano de ação",
+      "status": "Status",
+      "workplace": "Posto de trabalho",
+      "owner": "Responsável pela AV/NAV",
+      "actions": {
+        "name": "Ações"
+      }
+    }
+  },
+  "pendency": {
+    "none": "Nenhuma AV/NAV disponível",
+    "noPlan": " Você ainda não possui planos de ação para realizar.",
+    "performActions": "Realizar ações"
+  },
+  "steps": {
+    "selectPost": {
+      "title": "Selecionar Posto de trabalho",
+      "subtitle": "Selecione um posto de trabalho para iniciar o estudo",
+      "fields": {
+        "workstation": "Posto de trabalho"
+      },
+      "badges": {
+        "draft": "Rascunho",
+        "amplitude": "Fora da amplitude",
+        "bottleneck": "Bottleneck"
+      },
+      "suggestion": {
+        "title": "Sugestão",
+        "subtitle": "Bottleneck identificado"
+      }
+    },
+    "classificationStep": {
+      "title": "Classificação das operações",
+      "subtitle": "Classifique as operações e atividades. Marque 'Início' no player, depois 'Fim' quando a atividade terminar"
+    }
+  },
+  "stepNavigation": {
+    "post": "Selecionar posto",
+    "video": "Upload de vídeo",
+    "classification": "Classificação",
+    "analysis": "Análise",
+    "action": "Plano de ação"
+  },
+  "controls": {
+    "continueDraft": "Continuar rascunho",
+    "monitorActions": "Acompanhar ações",
+    "cancel": "Cancelar",
+    "view": "Visualizar",
+    "finalize": "Finalizar estudo", 
+    "back": "Voltar",
+    "next": "Próximo",
+    "saveDraft": "Salvar rascunho",
+    "editPlane": "Editar plano de ação",
+    "save": "Salvar"
+  },
+  "alerts": {
+    "deleteVideo": {
+      "title": "Deseja realmente excluir?",
+      "subTitle": "Todas as edições feitas serão excluídas. Deseja continuar?",
+      "confirm": "Sim",
+      "deny": "Não"
+    },
+    "saveDraft": {
+      "title": "Salvar como rascunho?",
+      "subTitle": "Todas as edições feitas serão salvas como rascunho. Deseja continuar?",
+      "confirm": "Salvar rascunho",
+      "confirmExit": "Salvar rascunho e sair",
+      "deny": "Continuar edição"
+    },
+    "cancel": {
+      "title": "Sair sem salvar?",
+      "subTitle": "As edições que não foram salvas serão excluídas. Deseja continuar?",
+      "confirm": "Sim",
+      "deny": "Continuar edição",
+      "turnCancel": {
+        "cancel": "Deseja realmente cancelar?",
+        "all": "Todas as edições feitas serão canceladas. Deseja continuar?",
+        "no": "Não"
+      }
+    },
+    "draft": {
+      "title": "Estudo em rascunho",
+      "subTitle": "Você já tem um estudo de AV/NAV em rascunho para esse posto.",
+      "confirm": "Continuar rascunho",
+      "selectPost": "Selecionar outro posto",
+      "deny": "Sair"
+    },
+    "newAvNav": {
+      "title": "Iniciar nova AV/NAV?",
+      "subTitle": "Ao inicar uma nova AV/NAV para este posto, a versão atual será marcada como obsoleta quando concluir a nova. Deseja continuar?",
+      "confirm": "Iniciar nova AV/NAV",
+      "selectPost": "Selecionar outro posto",
+      "deny": "Sair"
+    }
+  },
+  "videoUpload": {
+    "title": "Upload do vídeo",
+    "description": "Adicione o vídeo do posto para a classificação AV/NAV, nos formatos MP4 ou MOV, com tamanho máximo de 500 MB.",
+    "videoAttachment": "Anexo de vídeo",
+    "fileUpload": "Upload do arquivo",
+    "uploadDescription": "Arraste o arquivo aqui ou clique para selecionar",
+    "videoPreview": "Preview do vídeo",
+    "errorTitle": "Erro ao anexar arquivo: ",
+    "errorDescription": "O formato ou tamanho do arquivo não é válido. Verifique e tente novamente.",
+    "upload": "Realizando upload do vídeo...",
+    "button": {
+      "selectFile": "Selecionar arquivo"
+    },
+    "controls": {
+      "play": "Reproduzir",
+      "pause": "Pausar",
+      "fullScreen": "Tela Cheia"
+    },
+    "recommendations": {
+      "videoRecommendations": "Recomendações para o Vídeo",
+      "stableCamera": "Mantenha a câmera estável e com boa visualização do posto",
+      "visibleActivities": "Certifique-se de que todas as atividades do operador estão visíveis",
+      "interruptions": "Evite interrupções durante a filmagem",
+      "lighting": "Use boa iluminação para facilitar a análise"
+    },
+    "cardZone": {
+      "title": "Selecione a máscara de classificação",
+      "description": "Escolha a máscara que será usada para classificar as zonas de trabalho no vídeo.",
+      "golden": "Correspondem às áreas entre os ombros e a cintura, onde o operador realiza movimentos com maior conforto e eficiência.",
+      "strike": "Correspondem às áreas fora do alcance ergonômico ideal, onde os movimentos exigem maior deslocamento ou esforço físico.",
+      "alert": {
+        "title":"A máscara anterior possui operações associadas",
+        "description": "Ao confirmar a alteração, todas as operações serão excluídas permanentemente. Deseja continuar?",
+        "no": "Não"
+      }
+    }
+  },
+  "toast": {
+    "sucess": "Salvo com sucesso!",
+    "error": "Erro ao salvar!",
+    "recordAdd": "Registro adicionado com sucesso!",
+    "recordEdit": "Registro editado com sucesso!"
+  },
+  "classification": {
+    "selectedMask": "Máscara selecionada:",
+    "instructions": "Instruções",
+    "transparency": "Transparência",
+    "form": {
+      "typeOperation": "Tipo de Operação",
+      "classification": "Classificação",
+      "workZone": "Zona de Trabalho",
+      "description": "Descrição",
+      "startTime": "Tempo inicial",
+      "endTime": "Tempo final",
+      "totalTime": "Tempo total"
+    },
+    "controls": {
+      "markStart": "Marcar início",
+      "markEnd": "Marcar fim",
+      "cancel": "Cancelar",
+      "add": "Adicionar",
+      "showMask": "Exibir máscara"
+    },
+     "schedulingTag": {
+      "progressing" : "Marcação em progresso",
+      "initial": "Início em ",
+      "duration": "Duração atual "
+    },
+    "operations": {
+      "title": "Operações registradas",
+      "subtitle": "Lista de operações registradas",
+      "table": {
+        "order": "Ordem",
+        "typeOperation": "Tipo de operação",
+        "classification": "Classificação",
+        "workZone": "Zona de trabalho",
+        "startTime": "Tempo inicial",
+        "endTime": "Tempo final",
+        "totalTime": "Tempo total",
+        "description": "Descrição",
+        "actions": {
+          "name": "Ações",
+          "tooltips": {
+            "edit": "Editar",
+            "remove": "Remover",
+            "save": "Salvar",
+            "duplicate": "Duplicar",
+            "close": "Fechar"
+          }
+        }
+      }
+    },
+    "alerts": {
+      "cancel": {
+        "title": "Deseja realmente cancelar?",
+        "subTitle": "Todas as informações serão excluídas. Deseja continuar?",
+        "confirm": "Sim",
+        "deny": "Não"
+      },
+      "delete": {
+        "title": "Excluir operação?",
+        "subTitle": "Todas as informações serão excluídas. Deseja continuar?",
+        "confirm": "Sim",
+        "deny": "Não",
+        "success": "Operação excluída com sucesso!",
+        "error": "Erro ao excluir operação.",
+        "del": "Removido com sucesso!"
+      },
+      "timeAlready": "Tempo já utilizado em outra operação."
+    },
+    "dialog": {
+      "strikeZone": {
+        "title": "Instruções de marcação de zonas",
+        "applicationDescription": "Veja como aplicar corretamente as máscaras durante a classificação das zonas de trabalho no vídeo.",
+        "mask": "Máscara selecionada:",
+        "maskDescription": "A máscara Vertical identifica as zonas de esforço ou risco, onde o operador precisa se estender, inclinar ou levantar os braços acima da linha dos ombros para realizar tarefas.",
+        "HowScore": "Como marcar:",
+        "descriptionHorizontal": "A máscara Horizontal representa as zonas ergonômicas ideais — ou seja, o espaço onde o operador executa movimentos confortáveis, seguros e eficientes, entre a altura dos ombros e da cintura.",
+        "list": {
+          "first": "Posicione a área central da máscara sobre o corpo do operador.",
+          "second": "Para ajustar o enquadramento, arraste as bordas laterais até que a máscara cubra corretamente a região desejada.",
+          "third": "Identifique no vídeo as áreas onde o operador realiza as atividades principais.",
+          "fourth": "Ajuste a faixa Amarela inferior entre a altura do cotovelo e o meio da coxa do operador.",
+          "fiveth":"As áreas em vermelho devem compreender as regiões fora destes limites estabelecidos",
+          "sixth": "Identifique no vídeo as áreas onde o operador realiza as atividades principais. "
+        },
+        "iUnderstood": "Entendi"
+      },
+      "goldenZone": {
+        
+      }
+    }
+  },
+  "analysis": {
+    "nodata": "Sem dados para exibir.",
+    "timeanalysis": {
+      "title": "Análise de dados por tempos"
+    },
+      "cards": {
+        "description": "Tempo (ss,cc)",
+        "av": "Agrega valor",
+        "nav": "Não agrega valor",
+        "waste": "Desperdício",
+        "totalTime": "Tempo total"
+      },
+      "cardgraphs": {
+        "graphs": "Gráficos",
+        "checkdata": "Verifique os dados gerados",
+        "distribution": "Distribuição de atividades totais",
+        "activitiesdistribution": "Distribuição de atividades por tempo (ss,cc) e porcentagem (%)",
+        "workareas": "Zonas de trabalho",
+        "recordedtransactions": "Operações registradas",
+        "operationlist": "Lista de operações registradas, crie ações para redução de desperdícios.",
+        "loading": "Carregando operações..."
+      },
+        "tagwaste": "Existem operações com desperdícios identificados • Total:",   
+       "tableactions": {
+        "tooltip": {
+          "view": "Visualizar ação",
+          "add": "Adicionar ação"
+        }
+      },
+        "empty": {
+          "operationlist": "Lista de operações",
+          "classify": "Classifique operações a partir do vídeo anexado."
+        },
+        "modal": {
+          "create": "Criar ação",
+          "operation":"Operação selecionada",
+          "typeoperation": "Tipo de operação:",
+          "times": "Tempos:",
+          "initialtime": "Tempo inicial",
+          "finaltime": "Tempo final",
+          "totaltime": "Tempo total",
+          "classification": "Classificação",
+          "waste": "DESPERDÍCIO",
+          "zone": "Zona:",
+          "form": {
+            "descriptionaction": "Descrição da ação",
+            "owner": "Responsável",
+            "datelimite": "Data limite"
+          },
+          "button": {
+            "cancel": "Cancelar",
+            "create":"Criar ação"
+          },
+          "alert": {
+            "desirecancel": "Deseja realmente cancelar?",
+            "excludeall": "Todas as informações serão excluídas. Deseja continuar?",
+            "no": "Não",
+            "close": "Fechar"
+          },
+            "viewmodal": {
+            "delete":"Excluir ação",
+            "edit": "Editar ação" 
+          }
+        }
+  },
+  "filter": {
+    "filter": "Filtrar",
+    "search": "Pesquisar",
+    "chronoanalysisID": "ID da cronoanálise",
+    "avnavID": "ID da AV/NAV",
+    "workInstruction": "Instrução de trabalho"
+  },
+  "status": {
+    "draft": "Em Rascunho",
+    "inProgress": "Em progresso",
+    "completed": "Realizado",
+    "cancelled": "Cancelado",
+    "obsolete": "Obsoleto",
+    "pending": "Pendente",
+    "inDelay": "Em atraso",
+    "done": "Realizado"
+  },
+  "view": {
+    "previewUrl": "Preview do vídeo anexado",
+    "maskH": "Máscara horizontal",
+    "maskV": "Máscara vertical",
+    "header": {
+      "breadcrumbs": "Visualizar AV/NAV",
+      "post": "Posto"
+    },
+    "actionPlan": {
+      "title": "Plano de ações",
+      "subtitle": "Lista de ações registradas para reduzir desperdicios"  ,
+      "table": {
+        "type": "Tipo de operação",
+        "description": "Descrição da ação",
+        "owner": "Responsável",
+        "deadLine": "Data limite",
+        "list": "Lista de Ações",
+        "empty": "Nenhuma ação foi definida. Utilize o botão [+] para adicionar uma nova ação.",
+        "actions": {
+          "name": "Ações",
+          "tooltips": {
+            "view":"Visualizar"
+          }
+        }
+      }
+    }
+  },
+  "accompany": {
+    "header": {
+      "title": "Acompanhar ações",
+      "post": "Posto"
+    },
+    "tooltip": {
+      "edit": "Editar",
+      "remove": "Remover",
+      "add": "Adicionar ação"
+    },
+    "modal": {
+      "create": {
+        "name": "Adicionar ação",
+        "operation": "Operação",
+        "description": "Descrição da ação",
+        "responsible": "Responsável",
+        "deadline": "Data limite"
+      }
+    }
+  },
+  "perform": {
+    "header": {
+      "title": "Realizar ações"
+    }
+  }
+}
+

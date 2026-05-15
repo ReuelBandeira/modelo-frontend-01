@@ -1,0 +1,50 @@
+import type { RequestResponse } from '@/features/Requests/types/requests';
+
+export const mockResponseRequestResponse: RequestResponse = {
+  createdAt: '2024-06-01T12:00:00Z',
+  cronDeadLine: '2025-08-10',
+  cronId: 1,
+  cronLob: 23,
+  cronOwnerId: 5,
+  cronProduct: 'Produto X',
+  cronStatus: 3,
+  cronStatusCollect: 6,
+  cronStudyReview: 'Revisado',
+  cronUserId: 10,
+  owner: 4,
+  workInstructionDoc: 3352,
+  workInstructionNumber: 366,
+};
+
+export const mockRequestsRequestResponse: RequestResponse[] = [
+  {
+    createdAt: '2024-06-01T12:00:00Z',
+    cronDeadLine: '2025-08-10',
+    cronId: 1,
+    cronLob: 23,
+    cronOwnerId: 5,
+    cronProduct: 'Produto X',
+    cronStatus: 3,
+    cronStatusCollect: 6,
+    cronStudyReview: 'Revisado',
+    cronUserId: 10,
+    owner: 4,
+    workInstructionDoc: 3352,
+    workInstructionNumber: 366,
+  },
+  {
+    createdAt: '2024-06-01T12:00:00Z',
+    cronDeadLine: '2025-08-10',
+    cronId: 2,
+    cronLob: 23,
+    cronOwnerId: 5,
+    cronProduct: 'Produto X',
+    cronStatus: 3,
+    cronStatusCollect: 6,
+    cronStudyReview: 'Revisado',
+    cronUserId: 10,
+    owner: 4,
+    workInstructionDoc: 3352,
+    workInstructionNumber: 366,
+  },
+];

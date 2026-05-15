@@ -1,0 +1,119 @@
+{
+  "header": {
+    "project": "Notifications",
+    "title": "Notifications list",
+    "button": "New notification"
+  },
+  "emptyState": {
+    "noRegistered": {
+      "title": "No notification available",
+      "description": "To start registering, click the button below",
+      "button": "New notification"
+    },
+    "notFound": {
+      "title": "No results for this search",
+      "description": "Perform a new search in the search field above."
+    }
+  },
+  "filters": {
+    "form": {
+      "fields": {
+        "module": "Module",
+        "status": "Notification status"
+      },
+      "labels": {
+        "filter": "Filter",
+        "search": "Search",
+        "module": "Select a module"
+      }
+    }
+  },
+  "alerts": {
+    "success": {
+      "create": "Notification successfully created!",
+      "edit": "Notification edited successfully!"
+    },
+    "inactivate": {
+      "title": "Inactivate notification?",
+      "description": "This item will be unavailable for selection in other registrations that require it. Would you like to continue?"
+    },
+    "activate": {
+      "title": "Activate notification?",
+      "description": "This item will be available for selection in other registers compatible with it. Would you like to continue?"
+    },
+    "status": {
+      "inactivated": "Notification successfully inactivated!",
+      "activated": "Notification successfully activated!"
+    },
+    "associated": {
+      "title": "Status already associated",
+      "description": "There is already a notification linked to this status. If you continue, the current notification will be replaced by the new one."
+    }
+  },
+  "modals": {
+    "form": {
+      "moduleLabel": "Module",
+      "statusLabel": "Status",
+      "typeLabel": "Notification type",
+      "receivingGroupLabel": "Receiving group",
+      "titleLabel": "Notification title",
+      "textLabel": "Notification text"
+    },
+    "create": {
+      "title": "New notification"
+    },
+    "edit": {
+      "titleEdit": "Edit notification",
+      "titlePreview": "View notification"
+    },
+    "notificationTypes": {
+      "withoutGroup": "Without associated group",
+      "withGroup": "With associated group"
+    }
+  },
+  "table": {
+    "headers": {
+      "module": "Module",
+      "status": "Notification status",
+      "actions": "Actions"
+    },
+    "actions": {
+      "visualize": "Visualize",
+      "edit": "Edit",
+      "activate": "Activate",
+      "deactivate": "Inactivate"
+    }
+  },
+  "validations": {
+    "form": {
+      "required": "Required field",
+      "minLength": "Enter at least 3 characters",
+      "duplicated": "Notification already registered",
+      "receivingGroupRequired": "Select at least one receiving group"
+    },
+    "filter": {
+      "notificationRequired": "Notification is required",
+      "statusRequired": "Status is required"
+    }
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "button": {
+    "replace": "Replace notification"
+  },
+  "globalNotification": {
+    "title": "Notifications",
+    "tabAll": "All",
+    "tabRecent": "Recent",
+    "empty": "No message available"
+  },
+  "modules": {
+    "default": "Module",
+    "chronoanalysis": "Chronoanalysis",
+    "accessControl": "Access control",
+    "generalRegistrations": "General registrations",
+    "productionConfiguration": "Production setup"
+  }
+}

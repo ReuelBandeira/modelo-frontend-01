@@ -1,0 +1,57 @@
+{
+  "header": {
+    "title": "Painel",
+    "subTitle": "Cronoanálises"
+  },
+  "cards": {
+    "common": {
+      "viewAll": "Ver todos"
+    },
+    "byBu": {
+      "title": "Cronoanálise por BU",
+      "description": "Quantidade X BU",
+      "tooltip": {
+        "product": "Produto",
+        "quantity": "Quantidade"
+      }
+    },
+    "byOwner": {
+      "title": "Cronoanálise por responsável",
+      "description": "Responsável X Quantidade de cronoanálise X Status",
+      "caption": {
+        "approved": "Aprovado",
+        "pending": "Pendente"
+      }
+    },
+    "byLob": {
+      "title": "Quantidade de LOB por condição",
+      "description": "Quantidade X LOB",
+      "caption": {
+        "below": "Abaixo de",
+        "above": "Acima de"
+      }
+    },
+    "byLobBu": {
+      "title": "Condição LOB por BU",
+      "description": "LOB X BU",
+      "media": "Média"
+    },
+    "amplitude": {
+      "title": "Amplitude",
+      "outofRange": "Fora da Amplitude",
+      "yAxis": "Tempo (s)",
+      "xAxis": "Posto(s)",
+      "limit": "Limite",
+      "average": "Média"
+    },
+    "deviation": {
+      "title": "Desvio padrão"
+    }
+  },
+  "info": {
+    "cronoBu": "Esse gráfico exibe a quantidade de cronoanálises aprovadas por BU.",
+    "cronoResponsible": "O gráfico exibe a quantidade de cronoanálises realizadas e pendentes por responsável.",
+    "lobCondition": "O gráfico exibe a quantidade de cronoanálises de acordo com a condição do LOB.",
+    "conditionLobBu": "O gráfico apresenta a média entre os LOBs pertencentes a cada BU."
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "title": "Perform AV/NAV",
+  "list": {
+    "header": {
+      "name": "AV/NAVs",
+      "title": "List of AV/NAVs"
+    },
+    "headerPendencys": {
+      "name": "AV/NAVs",
+      "title": "My pending"
+    },
+     "empty": {
+      "none":"No AV/NAV available",
+      "description": "You can perform an AV/NAV from an approved Chronoanalysis in the Chronoanalysis Menu.Chronoanalysis."
+    },
+    "table": {
+      "idCrono": "Chronoanalysis ID",
+      "idAvNav": "AV/NAV ID",
+      "workInstruction": "Work instruction",
+      "post": "Post",
+      "responsible": "Responsible",
+      "createAt": "Creation date",
+      "actionPlan": "Action plan",
+      "status": "Status",
+      "workplace": "Workplace",
+      "owner": "Responsible for AV/NAV",
+      "actions": {
+        "name": "Actions"
+      }
+    }
+  },
+  "pendency": {
+    "none": "No AV/NAV available",
+    "noPlan": "You still don't have any action plans to carry out.",
+    "performActions": "Perform actions"
+  },
+  "steps": {
+    "selectPost": {
+      "title": "Select Workstation",
+      "subtitle": "Select a workstation to start the study",
+      "fields": {
+        "workstation": "Workstation"
+      },
+      "badges": {
+        "draft": "Draft",
+        "amplitude": "Out of range",
+        "bottleneck": "Bottleneck"
+      },
+      "suggestion": {
+        "title": "Suggestion",
+        "subtitle": "Bottleneck identified"
+      }
+    },
+    "classificationStep": {
+      "title": "Classification of operations",
+      "subtitle": "Classify the operations and activities. Mark ‘Start’ on the player, then ‘End’ when the activity is complete."
+    }
+  },
+  "stepNavigation": {
+    "post": "Select post",
+    "video": "Video Upload",
+    "classification": "Classification",
+    "analysis": "Analysis",
+    "action": "Action plan"
+  },
+  "controls": {
+    "continueDraft": "Continue draft",
+    "monitorActions": "Monitor actions",
+    "cancel": "Cancel",
+    "view": "View",
+    "finalize": "Finish study", 
+    "back": "Back",
+    "next": "Next",
+    "saveDraft": "Save draft",
+    "editPlane": "Edit action plan",
+    "save": "Save"
+  },
+  "alerts": {
+    "deleteVideo": {
+      "title": "Do you really want to delete?",
+      "subTitle": "All edits made will be deleted. Do you wish to continue?",
+      "confirm": "Yes",
+      "deny": "No"
+    },
+    "saveDraft": {
+      "title": "Save as draft?",
+      "subTitle": "All edits you make will be saved as a draft. Do you want to continue?",
+      "confirm": "Save draft",
+      "confirmExit": "Save draft and exit",
+      "deny": "Continue editing"
+    },
+    "cancel": {
+      "title": "Exit without saving?",
+      "subTitle": "Any unsaved edits will be deleted. Do you wish to continue?",
+      "confirm": "Yes",
+      "deny": "Continue editing",
+      "turnCancel": {
+        "cancel": "Are you sure to cancel?",
+        "all": "All editions made will be cancel.Are you sure?",
+        "no": "No"
+      }
+    },
+    "draft": {
+      "title": "Draft study",
+      "subTitle": "You already have a draft AV/NAV study for this position.",
+      "confirm": "Continue draft",
+      "selectPost": "Select another position",
+      "deny": "Exit"
+    },
+    "newAvNav": {
+      "title": "Start a new AV/NAV?",
+      "subTitle": "When you start a new AV/NAV for this station, the current version will be marked as obsolete when the new one is complete. Do you wish to continue?",
+      "confirm": "Start new AV/NAV",
+      "selectPost": "Select another position",
+      "deny": "Exit"
+    }
+  },
+  "videoUpload": {
+    "title": "Video upload",
+    "description": "Add the station video for AV/NAV classification, in MP4 or MOV formats, with a maximum size of 500 MB.",
+    "videoAttachment": "Video attachment",
+    "fileUpload": "File upload",
+    "uploadDescription": "Drag file here or click to select",
+    "videoPreview": "Video preview",
+    "errorTitle": "Error attaching file: ",
+    "errorDescription": "The file format or size is invalid. Please check and try again.",
+    "upload": "Uploading video...",
+    "button": {
+      "selectFile": "Select file"
+    },
+    "controls": {
+      "play": "Play",
+      "pause": "Pause",
+      "fullScreen": "Full Screen"
+    },
+    "recommendations": {
+      "videoRecommendations": "Video Recommendations",
+      "stableCamera": "Keep the camera stable and with a good view of the station",
+      "visibleActivities": "Ensure all operator activities are visible",
+      "interruptions": "Avoid interruptions during filming",
+      "lighting": "Use good lighting to facilitate analysis"
+    },
+    "cardZone": {
+      "title": "Select the classification mask",
+      "description": "Select the mask that will be used to classify the work areas in the video.",
+      "golden": "This corresponds to the area between the shoulders and the waist, where the operator can perform movements with greater comfort and efficiency.",
+      "strike": "This corresponds to areas outside the ideal ergonomic range, where movements require greater displacement or physical effort.",
+      "alert": {
+        "title":"The previous mask has associated operations",
+        "description": "By confirming the change, all operations will be permanently deleted. Do you want to continue?",
+        "no": "No"
+      }
+    }
+  },
+  "toast": {
+    "sucess": "Saved successfully!",
+    "error": "Saved successfully!",
+    "recordAdd": "Record added successfully!",
+    "recordEdit": "Record edited successfully!"
+  },
+  "classification": {
+    "selectedMask": "Selected mask:",
+    "instructions": "Instructions",
+    "transparency": "Transparency",
+    "form": {
+      "typeOperation": "Type of Operation",
+      "classification": "Classification",
+      "workZone": "Work zone",
+      "description": "Description",
+      "startTime": "Start time",
+      "endTime": "End time",
+      "totalTime": "Total time"
+    },
+    "controls": {
+      "markStart": "Mark start",
+      "markEnd": "Mark end",
+      "cancel": "Cancel",
+      "add": "Add",
+      "showMask": "Show mask"
+    },
+    "schedulingTag": {
+      "progressing" : "Scheduling in progress",
+      "initial": "Start at ",
+      "duration": "Atual duration "
+    },
+    "operations": {
+      "title": "Registered operations",
+      "subtitle": "List of registered operations",
+      "table": {
+        "order": "Order",
+        "typeOperation": "Type of Operation",
+        "classification": "Classification",
+        "workZone": "Work zone",
+        "startTime": "Start time",
+        "endTime": "End time",
+        "totalTime": "Total time",
+        "description": "Description",
+        "actions": {
+          "name": "Actions",
+          "tooltips": {
+            "edit": "Edit",
+            "remove": "Remove",
+            "save": "Save",
+            "duplicate": "Duplicate",
+            "close": "Close"
+          }
+        }
+      }
+    },
+    "alerts": {
+      "cancel": {
+        "title": "Do you really want to cancel?",
+        "subTitle": "All information will be deleted. Do you wish to continue?",
+        "confirm": "Yes",
+        "deny": "No"
+      },
+      "delete": {
+        "title": "Delete operation?",
+        "subTitle": "All information will be deleted. Do you wish to continue?",
+        "confirm": "Yes",
+        "deny": "No",
+        "success": "Operation deleted successfully!",
+        "error": "Error deleting operation.",
+        "del": "Successfully removed!"
+      },
+      "timeAlready": "Time already used in another operation."
+    },
+    "dialog": {
+      "strikeZone": {
+        "title": "Zone marking instructions",
+        "applicationDescription": "See how to correctly apply masks during work zone classification in the video.",
+        "mask": "Selected mask:",
+        "maskDescription": "The Vertical mask identifies areas of strain or risk where the operator needs to extend, bend, or raise their arms above shoulder level to perform tasks.",
+        "HowScore": "How to score:",
+        "descriptionHorizontal": "The Horizontal mask represents the ideal ergonomic zones—that is, the space where the operator performs comfortable, safe, and efficient movements, between shoulder height and waist height.",
+        "list": {
+          "first": "Position the center of the mask over the operator's body.",
+          "second": "To adjust the framing, drag the side edges until the mask correctly covers the desired area.",
+          "third": "Identify in the video the areas where the operator performs the main activities.",
+          "fourth": "Adjust the lower yellow strap between the operator's elbow height and mid-thigh.",
+          "fiveth":"The areas in red should comprise the regions outside these established boundaries.",
+          "sixth": "Identify in the video the areas where the operator performs the main activities."
+        },
+        "iUnderstood": "I understood"
+      },
+      "goldenZone": {
+        
+      }
+    }
+  },
+  "analysis": {
+    "nodata": "No data to display",
+    "timeanalysis": {
+      "title": "Data analysis by time period"
+    },
+      "cards": {
+        "description": "Time (ss,cc)",
+        "av": "Adds value",
+        "nav": "Does not add value",
+        "waste": "Waste",
+        "totalTime": "Total time"
+      },
+      "cardgraphs": {
+        "graphs": "Graphs",
+        "checkdata": "Check the generated data",
+        "distribution": "Distribution of total activities",
+        "activitiesdistribution": "Distribution of activities by time (ss,cc) and percentage (%)",
+        "workareas": "Work zones",
+        "recordedtransactions": "Recorded transactions",
+        "operationlist": "List of recorded operations, create actions to reduce waste.",
+        "loading": "Loading operations..."
+      },
+      "tagwaste": "There are operations with identified waste • Total:",
+       "tableactions": {
+        "tooltip": {
+          "view": "View action",
+          "add":"Add action"
+        }
+      },
+        "empty": {
+          "operationlist": "List of operations",
+          "classify": "Classify operations from the attached video."
+        },
+         "modal": {
+          "create": "Create action",
+          "operation":"Selected operation",
+          "typeoperation": "Type of operation:",
+          "times": "Times:",
+          "initialtime": "Initial time",
+          "finaltime": "Final time",
+          "totaltime": "Total time",
+          "classification": "Classification",
+          "waste": "WASTE",
+          "zone": "Zone:",
+          "form": {
+            "descriptionaction": "Description of the action",
+            "owner": "Responsible",
+            "datelimite": "Deadline"
+          },
+          "button": {
+            "cancel": "Cancel",
+            "create":"Create action"
+          },
+          "alert": {
+            "desirecancel": "Are you sure you want to cancel?",
+            "excludeall": "All information will be deleted. Do you want to continue?",
+            "no": "No",
+            "close": "Close"
+          },
+          "viewmodal": {
+            "delete":"Delete action",
+             "edit": "Edit action" 
+          }
+        }
+  },
+  "filter": {
+    "filter": "Filter",
+    "search": "Search",
+    "chronoanalysisID": "Chronoanalysis ID",
+    "avnavID": "AV/NAV ID",
+    "workInstruction": "Work instruction"
+  },
+  "status": {
+    "draft": "Draft",
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "obsolete": "Obsolete",
+    "pending": "Pending",
+    "inDelay": "In Delay",
+    "done": "Done"
+  },
+  "view": {
+    "previewUrl": "Preview of the attached video",
+    "maskH": "Horizontal mask",
+    "maskV": "Vertical mask",
+    "header": {
+      "breadcrumbs": "View AV/NAV",
+      "post": "Post"
+    },
+    "actionPlan": {
+      "title": "Action plan",
+      "subtitle": "List of actions taken to reduce waste.",
+      "table": {
+        "type": "Type of operation",
+        "description": "Description of the action",
+        "owner": "Responsible",
+        "deadLine": "Deadline",
+        "list": "List of Actions",
+        "empty": "No action has been defined. Use the [+] button to add a new action.",
+        "actions": {
+          "name": "Actions",
+          "tooltips": {
+            "view":"View"
+          }
+        }
+      }
+    }
+  },
+  "accompany": {
+    "header": {
+      "title": "Track actions",
+      "post": "Post"
+    },
+    "tooltip": {
+      "edit": "Edit",
+      "remove": "Remove",
+      "add": "Add action"
+    },
+    "modal": {
+      "create": {
+        "name": "Add action",
+        "operation": "Operation",
+        "description": "Description of the action",
+        "responsible": "Responsible",
+        "deadline": "Deadline"
+      }
+    }
+  },
+  "perform": {
+    "header": {
+      "title": "Perform actions"
+    }
+  }
+}

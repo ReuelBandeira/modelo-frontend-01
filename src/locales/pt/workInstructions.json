@@ -1,0 +1,145 @@
+{
+  "header": {
+    "breadcrumb": {
+      "previous": "Instrução de trabalho",
+      "current": "Nova instrução de trabalho"
+    },
+    "editTitle": "Revisar instrução de trabalho",
+    "createTitle": "Nova instrução de trabalho",
+    "viewTitle": "Visualizar instrução de trabalho",
+    "listTitle": "Lista de instruções de trabalho",
+    "tags": {
+      "active": "Vigente",
+      "inactive": "Obsoleta"
+    },
+    "actions": {
+      "create": "Nova instrução de trabalho"
+    }
+  },
+  "emptyState": {
+    "noRegistered": {
+      "title": "Nenhuma instrução de trabalho disponível",
+      "description": "Para começar o workflow, clique no botão abaixo",
+      "button": "Nova instrução de trabalho"
+    }
+  },
+  "data": {
+    "title": "Dados da instrução",
+    "labels": {
+      "product": "Produto principal",
+      "secondaryProduct": "Produtos secundários",
+      "documentNumber": "Número do documento",
+      "reviewNumber": "Número da revisão",
+      "lineType": "Tipo de linha",
+      "description": "Descrição",
+      "clearProduct": "Limpar filtro"
+    },
+    "validations": {
+      "required": "Campo obrigatório",
+      "duplicated": "O número da revisão já está cadastrado",
+      "revision": "Existe uma revisão recente para essa IT",
+      "minRevision": "O número da revisão não pode ser menor que o anterior"
+    }
+  },
+  "workstations": {
+    "title": "Postos de trabalho",
+    "description": "Adicione postos de trabalho detalhada para garantir a execução correta do processo.",
+    "table": {
+      "empty": {
+        "start": "Adicione no",
+        "startBold": "mínimo 1 posto",
+        "end": "no campo acima."
+      },
+      "noWorkInstations": {
+        "start": "Nenhum",
+        "startBold": "posto de trabalho",
+        "end": "cadastrado no momento."
+      },
+      "headers": {
+        "hcSupport": {
+          "title": "Headcount",
+          "monitor": "Monitor",
+          "support": "Apoio",
+          "lineSupply": "Abastecedor linha",
+          "areaKit": "Área kit",
+          "totalLineHc": "Total de HC de linha",
+          "totalHc": "Total de HC"
+        },
+        "position": "Posição",
+        "activity": "Atividade",
+        "description": "Descrição",
+        "hc": "HC",
+        "efficiency": "Eficiência",
+        "lineHc": "HC de linha",
+        "frequency": "Quantidade de postos",
+        "actions": "Ações"
+      },
+      "tooltips": {
+        "exclude": "Excluir",
+        "save": "Salvar",
+        "duplicate": "Duplicar",
+        "edit": "Editar",
+        "addStation": "Adicionar posto"
+      },
+      "validations": {
+        "fieldsRequired": "Campos obrigatórios",
+        "required": "Campo obrigatório"
+      }
+    }
+  },
+  "list": {
+    "filters": {
+      "filter": "Filtro",
+      "search": "Pesquisar",
+      "status": "Selecione um status"
+    },
+    "table": {
+      "headers": {
+        "mainProduct": "Produto principal",
+        "secondProduct": "Produtos secundários",
+        "product": "Produto",
+        "documentNumber": "Número do documento",
+        "ITReview": "Revisão da IT",
+        "status": "Status",
+        "actions": "Ações"
+      },
+      "actions": {
+        "review": "Revisar",
+        "view": "Visualizar",
+        "edit": "Editar"
+      }
+    }
+  },
+  "alerts": {
+    "exclude": {
+      "title": "Excluir posto?",
+      "description": "Todas as informações serão excluídas. Deseja continuar?"
+    },
+    "exit": {
+      "title": "Sair sem salvar?",
+      "description": "Todas as edições feitas serão excluídas. Deseja continuar?"
+    },
+    "revision": {
+      "title": "A revisão anterior ficará obsoleta",
+      "description": "Deseja continuar?"
+    },
+    "edit": {
+      "title": "Confirmar alterações?",
+      "description": "Todos os estudos aprovados e em andamento serão atualizados com essas alterações. Deseja continuar?"
+    },
+    "duplicate": {
+      "title": "Duplicar instrução de trabalho?",
+      "description": "Os dados da instrução de trabalho selecionada serão duplicados para uma nova instrução. Deseja continuar?"
+    },
+    "confirmEdit": "Sim, continuar alteração"
+  },
+  "notifications": {
+    "successCreate": "Instrução de trabalho criada com sucesso",
+    "successEdit": "Instrução de trabalho editada com sucesso",
+    "requiredFields": "Existem campos obrigatórios que não estão preenchidos",
+    "reviewDuplicated": "O número da revisão já está cadastrado"
+  },
+  "feedbacks": {
+    "noOptions": "Nenhum resultado encontrado"
+  }
+}

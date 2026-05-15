@@ -1,0 +1,47 @@
+{
+  "title": "Nova solicitação",
+  "requestData": {
+    "title": "Dados da solicitação",
+    "form": {
+        "center": "Centro",
+        "mainProduct": "Produto principal",
+        "workInstruction": "Instrução de trabalho",
+        "itReview": "Revisão da IT",
+        "responsible": "Responsável pela coleta",
+        "deadline": "Data limite",
+        "cronoReview": "Revisão da cronoanálise",
+        "post": "Posto de trabalho",
+        "description": "Descrição da solicitação"
+    },
+    "yup": {
+      "required": "Campo obrigatório"
+    },
+    "tooltip": {
+      "postNotSelected": "Este posto não foi selecionado para nova coleta."
+    },
+    "alert": {
+      "draft": {
+        "title": "Existe uma AV/NAV em rascunho",
+        "subTitle": "Ao concluir uma nova cronoanálise para este posto, o estudo de AV/NAV existente será automaticamente cancelado. Deseja continuar?"
+      },
+      "realized": {
+        "title": "Existe uma AV/NAV realizada",
+        "subTitle": "Ao concluir uma nova cronoanálise para este posto, o estudo de AV/NAV existente será automaticamente obsoleto. Deseja continuar?"
+      },
+      "yes": "Sim",
+      "no": "Não",
+      "error": "Já existe uma solicitação em andamento para esta revisão da Cronoanálise.",
+      "sucess": "Salvo com sucesso!"
+    },
+    "workplace": "Posto de trabalho",
+    "tableWorkplaces": {
+      "position": "Posição",
+      "ativity": "Atividade",
+      "description": "Descrição"
+    },
+    "bt": {
+      "save": "Salvar",
+      "cancel": "Cancelar"
+    }
+  }
+}

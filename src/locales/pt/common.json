@@ -1,0 +1,234 @@
+{
+  "header": {
+    "project": "Tempos e Movimentos",
+    "create": "Criação",
+    "dateCreate": "Data de criação",
+    "center": "Centro"
+  },
+  "footer": "© 2025 GrupoMulti - Todos os Direitos Reservados",
+  "feedbacks": {
+    "noOptions": "Nenhum resultado encontrado",
+    "searchFor": "Buscar por",
+    "loading": "Carregando...",
+    "notAllowed": {
+      "title": "Acesso restrito",
+      "message": "Você não tem permissão para acessar este recurso"
+    },
+    "unavailable": {
+      "title": "Serviço temporariamente indisponível"
+    },
+    "notFound": {
+      "title": "Página não encontrada",
+      "message": "A página que você procura não está mais disponível ou o endereço pode estar incorreto",
+      "action": "Voltar a página inicial"
+    }
+  },
+  "noOptions": "Nenhum resultado encontrado",
+  "buttons": {
+    "confirm": "Sim",
+    "deny": "Não",
+    "continue": "Continuar edição",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "send": "Enviar",
+    "select": "Selecionar",
+    "cleanFilter": "Limpar filtro",
+    "open": "Abrir",
+    "close": "Fechar",
+    "draft": "Salvar em rascunho",
+    "duplicate": "Duplicar",
+    "back": "Voltar",
+    "access": "Acessar"
+  },
+  "sidebar": {
+    "userInfo": {
+      "info": "Informações do usuário",
+      "accessibility": "Acessibilidade",
+      "theme": "Tema",
+      "language": "Idioma",
+      "logout": "Sair"
+    },
+    "hub": {
+      "modules": {
+        "modules": "Módulos",
+        "configControl": "Configuração de produção",
+        "configControlDescription": "Planejamento e organização dos processos e recursos necessários para fabricar um produto.",
+        "timesAndMovements": "Tempos e Movimentos",
+        "timesAndMovementsDescription": "Análise e medição de tempos e movimentos necessários para a execução de tarefas ou atividades em um processo de trabalho.",
+        "commonRegistrations": "Cadastros Gerais",
+        "commonRegistrationsDescription": "Cadastrar informações pertinentes a todos os módulos.",
+        "multi": "Grupo Multi Hub"
+      }
+    },
+    "dashboard": {
+      "title": "Painel"
+    },
+    "cronoAnalysis": {
+      "title": "Cronoanálises",
+      "items": {
+        "cronoAnalysis": "Cronoanálises",
+        "pending": "Minhas pendências"
+      },
+      "samples": "Coletas"
+    },
+    "avnav": {
+      "title": "AV/NAV",
+      "items": {
+        "avnavList": "AV/NAVs",
+        "avnavPending": "Minhas pendências"
+      }
+    },
+    "registrations": {
+      "title": "Instrução de trabalho",
+      "items": {
+        "workInstruction": "Instrução de trabalho"
+      }
+    },
+    "reports": {
+      "title": "Relatórios"
+    },
+    "manual": {
+      "title": "Manual do usuário",
+      "viewManual": "Baixar manual do módulo"
+    }
+  },
+  "emptyState": {
+    "notFound": {
+      "title": "Sem resultados para essa busca",
+      "description": "Realize uma nova busca no campo de pesquisa acima."
+    },
+    "changeFilter": {
+      "title": "Realize uma pesquisa para exibir os dados.",
+      "alternativeTitle": "Realize uma pesquisa",
+      "alternativeTitleTwo": "para exibir os dados.",
+      "description": "Escolha os filtros acima e realize uma pesquisa"
+    }
+  },
+  "alerts": {
+    "create": {
+      "title": "Salvar dados?",
+      "description": "Todas as informações serão salvas e organizadas na tabela externa. Deseja continuar?"
+    },
+    "edit": {
+      "title": "Confirmar alterações?",
+      "description": "Todas as alterações irão substituir as informações anteriores. Deseja continuar?"
+    },
+    "exit": {
+      "title": "Deseja cancelar?",
+      "titleCancel": "Cancelar dados?",
+      "description": "Todas as informações serão cancelada. Deseja continuar?"
+    },
+    "validation": {
+      "title": "Enviar para avaliação?",
+      "description": "As amostras coletadas serão enviadas para avaliação. Deseja continuar?"
+    },
+    "obsolete": {
+      "title": "Tornar obsoleta?",
+      "description": "Todas as alterações irão substituir as informações anteriores. Deseja continuar?",
+      "sucess": "Registro alterado com sucesso!"
+    }
+  },
+  "table": {
+    "pagination": {
+      "labelRowsPerPage": "Linhas por páginas:",
+      "of": "de"
+    },
+    "tables": {
+      "product": "Produto principal",
+      "workInstruction": "Instrução de trabalho",
+      "iTReview": "Revisão da IT",
+      "studyReview": "Revisão de estudo",
+      "deadline": "Data Limite",
+      "actions": "Ações",
+      "buttonAction": {
+        "view": "Visualizar",
+        "validateStudy": "Avaliar estudo",
+        "editRequest": "Editar solicitação",
+        "cancelRequest": "Cancelar solicitação",
+        "editCollection": "Editar coleta",
+        "recollect": "Recoletar",
+        "edit": "Editar",
+        "collectData": "Coletar dados",
+        "obsolete": "Tornar obsoleta",
+        "avnav": "Realizar AVNAV"
+      }
+    }
+  },
+  "filters": {
+    "labels": {
+      "filter": "Filtro",
+      "search": "Pesquisar",
+      "searchStatus": "Status",
+      "searchProduct": "Produto",
+      "searchInstruction": "Instrução de trabalho",
+      "searchCronId": "ID da cronoanálise"
+    }
+  },
+  "subtitles": {
+    "labels": {
+      "subtitle": "Legenda das amostras",
+      "up": "Acima de",
+      "down": "Abaixo de",
+      "all": "Todos"
+    },
+    "workLabel": {
+      "subtitle": "Legenda por postos",
+      "valid": "Campos preenchidos",
+      "invalid": "Campos não preenchidos",
+      "amplitude": "Amplitude maior que 3 segundos"
+    }
+  },
+  "period": {
+    "start": "Data inicial",
+    "end": "Data final"
+  },
+  "export": {
+    "xls": "Exportar xls",
+    "pdf": "Exportar PDF"
+  },
+  "module": {
+    "configurationControl": "Configuração de produção",
+    "commonRegistrations": "Cadastros gerais",
+    "timesAndMovements": "Tempos e movimentos",
+    "hub": "Nexus Hub",
+    "equipmentManagement": "Gestão de equipamentos",
+    "notifications": "Notificações",
+    "workInstruction": "Instrução de trabalho",
+    "rework": "Retrabalho",
+    "pde": "Ações de melhoria de engenharia"
+  },
+  "statusLabel": {
+    "collectData": "Coletar dados",
+    "inCollection": "Em coleta",
+    "approved": "Aprovado",
+    "failed": "Reprovado",
+    "canceled": "Cancelado",
+    "awaitingApproval": "Aguardando avaliação",
+    "overdueCollection": "Coleta em atraso",
+    "overdueValidation": "Avaliação em atraso",
+    "obsolete": "Obsoleto"
+  },
+  "validations": {
+    "required": "Campo obrigatório",
+    "rangePicker": {
+      "start": "Data inicial obrigatória",
+      "end": "Data final obrigatória",
+      "endStart": "Período inválido",
+      "invalid": "Período inválido"
+    },
+    "samples": {
+      "lenMin": "O número deve ser no mínimo 1"
+    }
+  },
+  "auth": {
+    "forbidden": "Usuário sem permissão para a operação!",
+    "unauthorized": "Usuário não autenticado!"
+  },
+  "helpScroll": {
+    "up": "Ir para início da página",
+    "down": "Ir para final da página"
+  },
+  "download": {
+    "error": "Falha ao realizar download"
+  }
+}

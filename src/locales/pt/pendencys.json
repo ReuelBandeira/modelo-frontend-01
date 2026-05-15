@@ -1,0 +1,10 @@
+{
+  "headerPendencys": {
+    "title": "Cronoanálise",
+    "subTitle": "Minhas pendências"
+  },
+  "noPendencysRegistered": {
+    "title": "Nenhuma pendência disponível!",
+    "description": "Todos os itens foram resolvidos com sucesso."
+  }
+}

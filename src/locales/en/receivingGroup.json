@@ -1,0 +1,101 @@
+{
+  "header": {
+    "project": "Receiving group",
+    "title": "Receiving group list",
+    "button": "New receiving group"
+  },
+  "emptyState": {
+    "noRegistered": {
+      "title": "No receiving group available",
+      "description": "To start registering, click the button below",
+      "button": "New receiving group"
+    },
+    "notFound": {
+      "title": "No results for this search",
+      "description": "Perform a new search in the search field above."
+    },
+    "noPeople": {
+      "title": "No people linked",
+      "descriptionStart": "Add at",
+      "descriptionBold": "least 1 person to the receiving group",
+      "descriptionEnd": "with the field above."
+    }
+  },
+  "filters": {
+    "form": {
+      "fields": {
+        "receivingGroup": "Receiving group",
+        "status": "Status"
+      },
+      "labels": {
+        "filter": "Filter",
+        "search": "Search",
+        "status": "Select a status"
+      }
+    }
+  },
+  "alerts": {
+    "success": {
+      "create": "Receiving group successfully created!",
+      "edit": "Receiving group edited successfully!"
+    },
+    "inactivate": {
+      "title": "Inactivate receiving group?",
+      "description": "This item will be unavailable for selection in other registrations that require it. Would you like to continue?"
+    },
+    "activate": {
+      "title": "Activate receiving group?",
+      "description": "This item will be available for selection in other registers compatible with it. Would you like to continue?"
+    },
+    "status": {
+      "inactivated": "Receiving group successfully inactivated!",
+      "activated": "Receiving group successfully activated!"
+    }
+  },
+  "modals": {
+    "create": {
+      "title": "New receiving group",
+      "people": "Searching for people",
+      "inputLabel": "Receiving group name"
+    },
+    "edit": {
+      "titleEdit": "Edit receiving group",
+      "titlePreview": "View receiving group",
+      "people": "Searching for people",
+      "inputLabel": "Receiving group name"
+    }
+  },
+  "table": {
+    "headers": {
+      "receivingGroup": "Receiving group",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "actions": {
+      "visualize": "Visualize",
+      "edit": "Edit",
+      "activate": "Activate",
+      "deactivate": "Inactivate"
+    },
+    "headersPeople": {
+      "people": "People",
+      "actions": "Actions"
+    }
+  },
+  "validations": {
+    "form": {
+      "required": "Receiving group is required",
+      "minLength": "Enter at least 3 characters",
+      "peopleRequired": "Select at least one person",
+      "duplicated": "Receiving group already registered"
+    },
+    "filter": {
+      "receivingGroupRequired": "Receiving group is required",
+      "statusRequired": "Status is required"
+    }
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  }
+}

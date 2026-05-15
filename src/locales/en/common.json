@@ -1,0 +1,235 @@
+{
+  "header": {
+    "project": "Time and Motion",
+    "create": "Creation",
+    "dateCreate": "Date of creation",
+    "center": "Center"
+  },
+  "footer": "© 2025 GrupoMulti - All Rights Reserved",
+  "feedbacks": {
+    "noOptions": "No results found",
+    "searchFor": "Search for",
+    "loading": "Loading...",
+    "notAllowed": {
+      "title": "Restricted access",
+      "message": "You do not have permission to access this resource"
+    },
+    "unavailable": {
+      "title": "Service temporarily unavailable"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "message": "The page you are looking for is no longer available or the address may be incorrect",
+      "action": "Back to home page"
+    }
+  },
+  "noOptions": "No results found",
+  "buttons": {
+    "confirm": "Yes",
+    "deny": "No",
+    "continue": "Continue editing",
+    "cancel": "Cancel",
+    "save": "Save",
+    "send": "Send",
+    "select": "Select",
+    "cleanFilter": "Clean filter",
+    "open": "Open",
+    "close": "Close",
+    "draft": "Save as draft",
+    "duplicate": "Duplicate",
+    "back": "Back",
+    "access": "Access"
+  },
+  "sidebar": {
+    "userInfo": {
+      "info": "User information",
+      "accessibility": "Accessibility",
+      "theme": "Theme",
+      "language": "Language",
+      "logout": "Logout"
+    },
+    "hub": {
+      "modules": {
+        "modules": "Modules",
+        "configControl": "Production setup",
+        "configControlDescription": "Planning and organizing the processes and resources needed to manufacture a product",
+        "timesAndMovements": "Timming & Movements",
+        "timesAndMovementsDescription": "Analysis and measurement of the timming and movements required to carry out tasks or activities in a work process.",
+        "commonRegistrations": "Common Registrations",
+        "commonRegistrationsDescription": "Register information relevant to all modules",
+        "multi": "Group Multi Hub"
+      }
+    },
+    "dashboard": {
+      "title": "Dashboard"
+    },
+    "cronoAnalysis": {
+      "title": "Chronoanalysis",
+      "items": {
+        "cronoAnalysis": "Chronoanalysis",
+        "pending": "My pending"
+      },
+      "samples": "Samples"
+    },
+    "avnav": {
+      "title": "AV/NAV",
+      "items": {
+        "avnavList": "AV/NAVs",
+        "avnavPending": "My pending"
+      }
+    },
+    "registrations": {
+      "title": "Registration",
+      "items": {
+        "workInstruction": "Work instruction"
+      }
+    },
+    "reports": {
+      "title": "Reports"
+    },
+    "manual": {
+      "title": "User manual",
+      "viewManual": "Download module manual"
+    }
+  },
+  "emptyState": {
+    "notFound": {
+      "title": "No results for this search",
+      "description": "Perform a new search in the search field above."
+    },
+    "changeFilter": {
+      "title": "Perform a search to display the data.",
+      "alternativeTitle": "Perform a search",
+      "alternativeTitleTwo": "to display the data.",
+      "description": "Choose the filters above and perform a search"
+    }
+  },
+  "alerts": {
+    "create": {
+      "title": "Saving data?",
+      "description": "All the information will be saved and organized in the external table. Would you like to continue?"
+    },
+    "edit": {
+      "title": "Confirm changes?",
+      "description": "All changes will replace the previous information. Would you like to continue?"
+    },
+    "exit": {
+      "title": "Want to cancel?",
+      "titleCancel": "Cancel data?",
+      "description": "All edits made will be deleted. Would you like to continue?"
+    },
+    "validation": {
+      "title": "Send for evaluation?",
+      "description": "The samples collected will be sent for evaluation. Would you like to continue?"
+    },
+    "obsolete": {
+      "title": "Make obsolete?",
+      "description": "Any changes will overwrite the previous information. Do you wish to continue?",
+      "sucess": "Record changed successfully!"
+    }
+  },
+  "table": {
+    "pagination": {
+      "labelRowsPerPage": "Lines per page:",
+      "of": "of"
+    },
+    "tables": {
+      "product": "Main product",
+      "workInstruction": "Work instruction",
+      "iTReview": "IT Review",
+      "studyReview": "Study review",
+      "deadline": "Deadline",
+      "actions": "Actions",
+      "buttonAction": {
+        "view": "View",
+        "validateStudy": "Evaluate study",
+        "editRequest": "Edit request",
+        "cancelRequest": "Cancel request",
+        "editCollection": "Edit collection",
+        "recollect": "Recollect",
+        "edit": "Edit",
+        "collectData": "Collect data",
+        "obsolete": "Make obsolete",
+        "avnav": "Perform AVNAV"
+      }
+    }
+  },
+  "filters": {
+    "labels": {
+      "filter": "Filter",
+      "search": "Search",
+      "searchStatus": "Status",
+      "searchProduct": "Product",
+      "searchInstruction": "Work instruction",
+      "searchCronId": "Chronoanalysis ID"
+    }
+  },
+  "subtitles": {
+    "labels": {
+      "subtitle": "Sample legend",
+      "up": "Up",
+      "down": "Down",
+      "all": "All"
+    },
+    "workLabel": {
+      "subtitle": "Caption by position",
+      "valid": "Fields filled",
+      "invalid": "Unfilled fields",
+      "amplitude": "There are post(s) with amplitude greater than 3.0"
+    }
+  },
+  "period": {
+    "start": "Start date",
+    "end": "End date"
+  },
+  "export": {
+    "xls": "Export xls",
+    "pdf": "Export PDF"
+  },
+  "module": {
+    "configurationControl": "Production setup",
+    "commonRegistrations": "Common registrations",
+    "timesAndMovements": "Timming & Movements",
+    "hub": "Nexus Hub",
+    "equipmentManagement": "Equipment management",
+    "notifications": "Notifications",
+    "workInstruction": "Work instruction",
+    "rework": "Rework",
+    "pde": "Engineering improvement actions"
+  },
+  "statusLabel": {
+    "collectData": "Data collection",
+    "inCollection": "In collection",
+    "approved": "Approved",
+    "failed": "Reject",
+    "canceled": "Canceled",
+    "awaitingApproval": "Pending evaluation",
+    "overdueCollection": "Delayed collection",
+    "overdueValidation": "Delayed evaluation",
+    "obsolete": "Obsolete"
+  },
+  "validations": {
+    "required": "Required field",
+    "rangePicker": {
+      "start": "Required start date",
+      "end": "Required end date",
+      "startEnd": "Start date must be less than end date",
+      "endStart": "Invalid period",
+      "invalid": "Invalid period"
+    },
+    "samples": {
+      "lenMin": "The number must be at least 1"
+    }
+  },
+  "auth": {
+    "forbidden": "User not allowed to operate!",
+    "unauthorized": "Unauthenticated user!"
+  },
+  "helpScroll": {
+    "up": "Go to top of page",
+    "down": "Go to bottom of page"
+  },
+  "download": {
+    "error": "Failed to download"
+  }
+}

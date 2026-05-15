@@ -1,0 +1,113 @@
+{
+  "sample": {
+    "numberMask": "99,99"
+  },
+  "header": {
+    "project": "Cronoanálise",
+    "subProject": "Coleta de dados",
+    "title": "Coletar dados",
+    "viewTitle": "Visualizar dados da coleta"
+  },
+  "alerts": {
+    "success": {
+      "edit": "Coleta salva com sucesso!"
+    }
+  },
+  "cards": {
+    "amplitudeAlert": {
+      "title": "Existe(m) posto(s) com amplitude maior que 3,0",
+      "card": "Amplitude maior que 3,0"
+    },
+    "dataRequest": {
+      "title": "Dados da solicitação",
+      "product": "Produto principal",
+      "workInstruction": "Instrução de trabalho",
+      "cronoReview": "Revisão da IT",
+      "cronoRequest": "Responsável pela solicitação",
+      "cronoDeadline": "Data limite"
+    },
+    "dataCollect": {
+      "title": "Dados da coleta",
+      "studyOver": "Estudo realizado durante",
+      "shift": "Turno",
+      "studyReview": "Revisão de estudo",
+      "production": "Produção"
+    },
+    "workstation": {
+      "title": "Posto de trabalho",
+      "postData": {
+        "title": "Dados do posto",
+        "lineHc": "HC de linha",
+        "qtdPosts": "Quantidade de postos",
+        "effi": "Eficiência"
+      },
+      "operatorData": "Dados do operador",
+      "registration": "Matrícula",
+      "operator": "Operador",
+      "observations": "Observações",
+      "observation": "Observação",
+      "description": "Descrição",
+      "samples": "Amostras",
+      "sample": "Amostra",
+      "inside": "Dentro da margem",
+      "outside": "Fora da margem",
+      "freqProduct": {
+        "title": "Frequência",
+        "subtitle": "Valor calculado: "
+      },
+      "subtitlesDesc": "A cor verde sinaliza até 10% de variação da média e a cor vermelho sinaliza que está acima de 10% da média.",
+      "timeSummary": {
+        "title": "Resumo de tempos cronometrados",
+        "maximum": "Máximo",
+        "minimum": "Mínimo",
+        "amplitude": "Amplitude",
+        "standardDeviation": "Desv. Pad",
+        "average": "Média",
+        "averageTime": "Tempo médio",
+        "standardTime": "Tempo normalizado"
+      }
+    },
+    "yield": {
+      "title": "Dados do Yield"
+    },
+    "formButtons": {
+      "cancel": "Cancelar",
+      "save": "Salvar",
+      "viewSummaryAndSend": "Ver resumo e enviar",
+      "tooltip": "Preencha todos os campos corretamente"
+    }
+  },
+  "modal": {
+    "summaryModal": {
+      "title": "Resumo da coleta",
+      "button": {
+        "submit": "Enviar para avaliação"
+      },
+      "cards": {
+        "subtitleOne": "Headcount",
+        "subtitleTwo": "Dados gerais",
+        "support": "APOIO",
+        "monitor": "MONITOR",
+        "lineFiller": "ABASTECEDOR LINHA",
+        "areaKit": "ÁREA KIT",
+        "totalLineHc": "TOTAL DE HC DE LINHA",
+        "totalHc": "TOTAL DE HC",
+        "totalPosts": "TOTAL DE POSTOS",
+        "totalOperatingTime": "TEMPO TOTAL DE OPERAÇÃO"
+      },
+      "flag": {
+        "average": "(Média)"
+      },
+      "amplitudeAlert": {
+        "title": "Amplitude maior que 3 segundos",
+        "description": "Os dados apresentam postos com amplitude maior que 3 segundos. Deseja seguir com o envio dos dados?"
+      },
+      "toast": {
+        "success": "Coleta enviada com sucesso!"
+      }
+    }
+  },
+  "masks": {
+    "sample": "00,00"
+  }
+}

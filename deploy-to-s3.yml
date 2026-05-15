@@ -1,0 +1,299 @@
+trigger:
+  branches:
+    include:
+      - develop
+      - master
+      - staging
+
+pool:
+  name: Default
+  demands:
+    server-ec2
+
+variables:
+  SHORT_SHA: $(Build.SourceVersion)
+  CURRENT_DATE: $[ format('{0:yyyy}.{0:MM}.{0:dd}.{0:HH}{0:mm}', pipeline.startTime) ]
+  REGION: 'us-east-1'
+  INDEX_DOCUMENT: 'index.html'
+  ERROR_DOCUMENT: '50x.html'
+  DOMAIN_SUFFIX: 'nexusmulti.com'
+
+stages:
+- stage: TestAndAnalysis
+  displayName: 'Tests And Analysis'
+  jobs:
+    - job: Test
+      displayName: 'Test Execute and Sonar'
+      steps:
+        - checkout: self
+          clean: true
+          fetchDepth: 0
+
+        - task: UseNode@1
+          inputs:
+            version: '22.x'
+          displayName: 'Setup Node.js'
+
+        - script: |
+            corepack enable
+            yarn -v
+          displayName: 'Enable Yarn'
+
+        - script: |
+            yarn install --frozen-lockfile
+          displayName: 'Install dependencies'
+
+        - script: |
+            yarn test:ci|| echo "fail"
+          displayName: 'Run tests with coverage'
+          continueOnError: true
+
+        - script: |
+            docker run --rm -v $(Build.SourcesDirectory):/usr/src \
+              sonarsource/sonar-scanner-cli \
+              -Dsonar.projectKey=$(Build.Repository.Name) \
+              -Dsonar.sources=src \
+              -Dsonar.host.url=https://sonar.homero.app.br \
+              -Dsonar.login=$(SONAR_TOKEN) \
+              -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info \
+              -Dsonar.exclusions="**/node_modules/**,**/build/**"
+          displayName: 'Run SonarScanner Docker'
+
+        - task: PublishCodeCoverageResults@2
+          displayName: 'Publish Code Coverage'
+          inputs:
+            summaryFileLocation: 'coverage/cobertura-coverage.xml'
+
+        - task: PublishTestResults@2
+          displayName: 'Publish Test Results'
+          inputs:
+            testResultsFormat: 'JUnit'
+            testResultsFiles: 'artifacts/project-test-result.xml'
+            failTaskOnFailedTests: true
+            testRunTitle: 'Test Results'
+          continueOnError: true
+
+        - script: |
+            STATUS=$(curl -s -u $(SONAR_TOKEN): \
+              "https://sonar.homero.app.br/api/qualitygates/project_status?projectKey=$(Build.Repository.Name)&additionalFields=conditions" \
+              | jq -r '.projectStatus.conditions[] | select(.metricKey=="coverage") | .status')
+            
+            echo "Coverage Condition Status: $STATUS"
+            
+            if [ "$STATUS" != "OK" ]; then
+              echo "Coverage Quality Gate failed"
+              exit 1
+            fi
+          displayName: 'Check Quality Gate API'
+
+
+- stage: BuildAndDeploy
+  displayName: 'Build e Deploy'
+  dependsOn: TestAndAnalysis
+  condition: succeeded()
+  jobs:
+    - job: BuildAndDeploy
+      displayName: 'Build e Deploy'
+      steps:
+        - task: AWSShellScript@1
+          displayName: 'Verificar permissões necessárias'
+          inputs:
+            awsCredentials: 'ServiceConnectionTemposMovimentos'
+            regionName: '$(REGION)'
+            scriptType: 'inline'
+            inlineScript: |
+              set -e
+              
+              echo "Verificando permissões AWS..."
+              
+              # Testar permissão para S3
+              if ! aws s3api list-buckets >/dev/null; then
+                echo "##[error]Sem permissão para listar buckets S3."
+                exit 1
+              fi
+              
+              echo "Verificação de permissões concluída."
+            failOnStandardError: true
+          continueOnError: false
+      
+        - script: |
+            echo "Repositório: $(Build.Repository.Name)"
+            echo "Branch: $(Build.SourceBranchName)"
+            echo "SHORT_SHA: $(SHORT_SHA)"
+            echo "CURRENT_DATE: $(CURRENT_DATE)"
+          displayName: 'Exibe nome do repositório e branch'
+
+        - script: |
+            BRANCH=$(Build.SourceBranchName)
+            NODE_ENV="$BRANCH"
+            # Define a variável de pipeline para uso nas etapas subsequentes
+            echo "##vso[task.setvariable variable=NODE_ENV]$NODE_ENV"
+          displayName: 'Determinando o NODE_ENV'
+
+        - script: |
+            # Extrair o nome do repositório sem "-frontend"
+            REPO_NAME="$(Build.Repository.Name)"
+            CLEAN_REPO_NAME="${REPO_NAME%-frontend}"
+            
+            # Criar nome para o domínio personalizado
+            DOMAIN_PREFIX="${CLEAN_REPO_NAME}-$(Build.SourceBranchName)"
+            # O DNS não permite underscore
+            DOMAIN_PREFIX="${DOMAIN_PREFIX//_/-}"
+            CUSTOM_DOMAIN="${DOMAIN_PREFIX}.$(DOMAIN_SUFFIX)"
+            
+            # Criar novo nome de bucket com o prefixo "nexus-"
+            NEW_BUCKET_NAME="nexus-${CLEAN_REPO_NAME}-$(Build.SourceBranchName)"
+            # O S3 não permite underscore
+            NEW_BUCKET_NAME="${NEW_BUCKET_NAME//_/-}"
+            
+            echo "Repositório original: $REPO_NAME"
+            echo "Nome limpo: $CLEAN_REPO_NAME"
+            echo "Novo bucket S3: $NEW_BUCKET_NAME"
+            echo "Domínio personalizado: $CUSTOM_DOMAIN"
+            
+            # Define a variável de pipeline para uso nas etapas subsequentes
+            echo "##vso[task.setvariable variable=S3_BUCKET_NAME]$NEW_BUCKET_NAME"
+            echo "##vso[task.setvariable variable=CLOUDFRONT_COMMENT]Distribuição para $NEW_BUCKET_NAME"
+            echo "##vso[task.setvariable variable=CUSTOM_DOMAIN]$CUSTOM_DOMAIN"
+            echo "##vso[task.setvariable variable=DOMAIN_PREFIX]$DOMAIN_PREFIX"
+          displayName: 'Configurando o nome do bucket e domínio'
+      
+        - script: |
+            # Executar o build com o NODE_ENV apropriado
+            # Usar cache de camadas para builds mais rápidos
+            echo "Construindo com: VERSION=$(CURRENT_DATE) DESCRIPTION=$(Build.SourceBranchName):$(SHORT_SHA) NODE_ENV=$NODE_ENV"
+            docker build \
+              --build-arg APP_VERSION_NEXUS=$(CURRENT_DATE)-$(Build.SourceBranchName):$(SHORT_SHA) \
+              --build-arg NODE_ENV=$NODE_ENV \
+              --cache-from $(Build.Repository.Name):latest \
+              -t $(Build.Repository.Name):latest .
+          displayName: 'Docker Build com cache'
+
+        # Extrair os arquivos de build do container para o host
+        - script: |
+            # Criar um container temporário a partir da imagem recém-criada
+            CONTAINER_ID=$(docker create $(Build.Repository.Name):latest)
+            
+            # Criar diretório para o build extraído
+            mkdir -p $(Build.ArtifactStagingDirectory)/build
+            
+            # Copiar os arquivos de build do container para o host
+            # Os arquivos estão em /usr/share/nginx/html conforme o Dockerfile
+            docker cp $CONTAINER_ID:/usr/share/nginx/html/. $(Build.ArtifactStagingDirectory)/build
+            
+            # Listar os arquivos extraídos para verificar
+            echo "Arquivos extraídos:"
+            ls -la $(Build.ArtifactStagingDirectory)/build
+            
+            # Remover o container temporário
+            docker rm $CONTAINER_ID
+          displayName: 'Extrair arquivos de build'
+          condition: succeeded()
+      
+        - script: |
+            # Verificar se os arquivos essenciais estão presentes
+            echo "Verificando arquivos essenciais..."
+            if [ ! -f "$(Build.ArtifactStagingDirectory)/build/$(INDEX_DOCUMENT)" ]; then
+              echo "##[error]Arquivo index.html não encontrado no build!"
+              exit 1
+            fi
+            
+            # Verificar se há arquivos JS e CSS
+            if [ $(find "$(Build.ArtifactStagingDirectory)/build" -name "*.js" | wc -l) -eq 0 ]; then
+              echo "##[warning]Nenhum arquivo JavaScript encontrado no build. Isso é esperado?"
+            fi
+            
+            if [ $(find "$(Build.ArtifactStagingDirectory)/build" -name "*.css" | wc -l) -eq 0 ]; then
+              echo "##[warning]Nenhum arquivo CSS encontrado no build. Isso é esperado?"
+            fi
+          displayName: 'Validar arquivos de build'
+          condition: succeeded()
+
+        - task: AmazonWebServices.aws-vsts-tools.S3Upload.S3Upload@1
+          displayName: 'Upload para o S3'
+          inputs:
+            awsCredentials: 'ServiceConnectionTemposMovimentos'
+            regionName: '$(REGION)'
+            bucketName: '$(S3_BUCKET_NAME)'
+            sourceFolder: '$(Build.ArtifactStagingDirectory)/build'
+            globExpressions: '**'
+            targetFolder: '' # Pasta raiz do bucket
+            createBucket: true # Alterado para true para criar o bucket se não existir
+            overwrite: true
+            logRequest: true
+            logResponse: true
+          condition: succeeded()
+      
+        # Configuração do bucket como website estático
+        - task: AWSShellScript@1
+          displayName: 'Configurar S3 como website estático'
+          inputs:
+            awsCredentials: 'ServiceConnectionTemposMovimentos'
+            regionName: '$(REGION)'
+            scriptType: 'inline'
+            inlineScript: |
+              # Habilitar Static Website Hosting
+              echo "Configurando S3 como website estático..."
+              aws s3api put-bucket-website \
+                --bucket $(S3_BUCKET_NAME) \
+                --website-configuration "{\"IndexDocument\":{\"Suffix\":\"$(INDEX_DOCUMENT)\"},\"ErrorDocument\":{\"Key\":\"$(ERROR_DOCUMENT)\"}}"
+              
+              # Tentar configurar a política do bucket, mas não falhar se não tiver permissão
+              echo "Tentando configurar política do bucket (pode falhar se bloqueado por configurações da conta)..."
+              aws s3api put-bucket-policy \
+                --bucket $(S3_BUCKET_NAME) \
+                --policy "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"PublicReadGetObject\",\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::$(S3_BUCKET_NAME)/*\"}]}" || echo "Aviso: Não foi possível configurar a política do bucket. Isso pode acontecer devido a restrições da conta."
+              
+              # Tentar desativar bloqueio de acesso público, mas não falhar se não tiver permissão
+              echo "Tentando desativar bloqueio de acesso público (pode falhar se bloqueado por configurações da conta)..."
+              aws s3api put-public-access-block \
+                --bucket $(S3_BUCKET_NAME) \
+                --public-access-block-configuration BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false || echo "Aviso: Não foi possível modificar configurações de acesso público. Isso pode acontecer devido a restrições da conta."
+              
+              # Configurar CORS
+              echo "Configurando CORS para o bucket..."
+              aws s3api put-bucket-cors \
+                --bucket $(S3_BUCKET_NAME) \
+                --cors-configuration "{\"CORSRules\":[{\"AllowedHeaders\":[\"*\"],\"AllowedMethods\":[\"GET\",\"HEAD\"],\"AllowedOrigins\":[\"*\"],\"ExposeHeaders\":[],\"MaxAgeSeconds\":3000}]}"
+              
+              # Exibir Website Endpoint
+              WEBSITE_URL="http://$(S3_BUCKET_NAME).s3-website-$(REGION).amazonaws.com"
+              echo "Website Endpoint: $WEBSITE_URL"
+              echo "##vso[task.setvariable variable=S3_WEBSITE_URL]$WEBSITE_URL"
+              aws s3api get-bucket-website --bucket $(S3_BUCKET_NAME)
+          condition: succeeded()
+      
+        # No final da pipeline do S3
+        - task: AWSShellScript@1
+          displayName: 'Preparar informações para próxima pipeline'
+          inputs:
+            awsCredentials: 'ServiceConnectionTemposMovimentos'
+            regionName: '$(REGION)'
+            scriptType: 'inline'
+            inlineScript: |
+              # Criar um arquivo JSON com todas as informações necessárias
+              cat > $(Build.ArtifactStagingDirectory)/cloudfront-info.json << EOF
+              {
+                "bucketName": "$(S3_BUCKET_NAME)",
+                "bucketRegion": "$(REGION)",
+                "websiteUrl": "$(S3_WEBSITE_URL)",
+                "customDomain": "$(CUSTOM_DOMAIN)",
+                "domainPrefix": "$(DOMAIN_PREFIX)",
+                "buildBranch": "$(Build.SourceBranchName)",
+                "buildCommit": "$(SHORT_SHA)",
+                "deployTimestamp": "$(CURRENT_DATE)",
+                "hostedZoneId": "$(HOSTED_ZONE_ID)",
+                "certificateArn": "$(CERT_ARN)"
+              }
+              EOF
+              
+              echo "Arquivo de configuração para CloudFront gerado"
+          condition: succeeded()
+
+        - task: PublishPipelineArtifact@1
+          displayName: 'Publicar informações para pipeline CloudFront'
+          inputs:
+            targetPath: '$(Build.ArtifactStagingDirectory)/cloudfront-info.json'
+            artifact: 'CloudFrontConfig'
+            publishLocation: 'pipeline'
+          condition: succeeded()

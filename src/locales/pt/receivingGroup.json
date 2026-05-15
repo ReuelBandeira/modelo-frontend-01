@@ -1,0 +1,101 @@
+{
+  "header": {
+    "project": "Grupo de recebimento",
+    "title": "Lista de grupos de recebimento",
+    "button": "Novo grupo de recebimento"
+  },
+  "emptyState": {
+    "noRegistered": {
+      "title": "Nenhum grupo de recebimento disponível",
+      "description": "Para começar os cadastros, clique no botão abaixo",
+      "button": "Novo grupo de recebimento"
+    },
+    "notFound": {
+      "title": "Sem resultados para essa busca",
+      "description": "Realize uma nova busca no campo de pesquisa acima."
+    },
+    "noPeople": {
+      "title": "Nenhuma pessoa vinculada",
+      "descriptionStart": "Adicione no",
+      "descriptionBold": "mínimo 1 pessoa ao grupo de recebimento",
+      "descriptionEnd": "com o campo acima."
+    }
+  },
+  "filters": {
+    "form": {
+      "fields": {
+        "receivingGroup": "Grupo de recebimento",
+        "status": "Status"
+      },
+      "labels": {
+        "filter": "Filtro",
+        "search": "Pesquisar",
+        "status": "Selecione um status"
+      }
+    }
+  },
+  "alerts": {
+    "success": {
+      "create": "Grupo de recebimento criado com sucesso!",
+      "edit": "Grupo de recebimento editado com sucesso!"
+    },
+    "inactivate": {
+      "title": "Inativar grupo de recebimento?",
+      "description": "Este item ficará indisponível para seleção em outros cadastros que necessitem dele. Deseja continuar?"
+    },
+    "activate": {
+      "title": "Ativar grupo de recebimento?",
+      "description": "Este item ficará disponível para seleção em outros cadastros compatíveis com ele. Deseja continuar?"
+    },
+    "status": {
+      "inactivated": "Grupo de recebimento inativado com sucesso!",
+      "activated": "Grupo de recebimento ativado com sucesso!"
+    }
+  },
+  "modals": {
+    "create": {
+      "title": "Novo grupo de recebimento",
+      "people": "Buscar pessoas",
+      "inputLabel": "Nome do grupo de recebimento"
+    },
+    "edit": {
+      "titleEdit": "Editar grupo de recebimento",
+      "titlePreview": "Visualizar grupo de recebimento",
+      "people": "Buscar pessoas",
+      "inputLabel": "Nome do grupo de recebimento"
+    }
+  },
+  "table": {
+    "headers": {
+      "receivingGroup": "Grupo de recebimento",
+      "status": "Status",
+      "actions": "Ações"
+    },
+    "actions": {
+      "visualize": "Visualizar",
+      "edit": "Editar",
+      "activate": "Ativar",
+      "deactivate": "Inativar"
+    },
+    "headersPeople": {
+      "people": "Pessoas",
+      "actions": "Ações"
+    }
+  },
+  "validations": {
+    "form": {
+      "required": "Grupo de recebimento é obrigatório",
+      "minLength": "Digite pelo menos 3 caracteres",
+      "peopleRequired": "Selecione pelo menos uma pessoa",
+      "duplicated": "Grupo de recebimento já registrado"
+    },
+    "filter": {
+      "receivingGroupRequired": "Grupo de recebimento é obrigatório",
+      "statusRequired": "Status é obrigatório"
+    }
+  },
+  "status": {
+    "active": "Ativo",
+    "inactive": "Inativo"
+  }
+}

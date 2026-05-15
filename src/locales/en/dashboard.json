@@ -1,0 +1,57 @@
+{
+  "header": {
+    "title": "Dashboard",
+    "subTitle": "Chronoanalysis"
+  },
+  "cards": {
+    "common": {
+      "viewAll": "View all"
+    },
+    "byBu": {
+      "title": "Chronoanalysis by BU",
+      "description": "Quantity X BU",
+      "tooltip": {
+        "product": "Product",
+        "quantity": "Quantity"
+      }
+    },
+    "byOwner": {
+      "title": "Chronoanalysis by responsible",
+      "description": "Responsible X Chronoanalysis quantity X Status",
+      "caption": {
+        "approved": "Approved",
+        "pending": "Pending"
+      }
+    },
+    "byLob": {
+      "title": "Quantity of LOB by condition",
+      "description": "Quantity X LOB",
+      "caption": {
+        "below": "Below",
+        "above": "Above"
+      }
+    },
+    "byLobBu": {
+      "title": "LOB condition by BU",
+      "description": "LOB X BU",
+      "media": "Media"
+    },
+    "amplitude": {
+      "title": "Range",
+      "outofRange": "Out of Range",
+      "yAxis": "Time (s)",
+      "xAxis": "Post(s)",
+      "limit": "Limit",
+      "average": "Average"
+    },
+     "deviation": {
+      "title": "Standard deviation"
+    }
+  },
+  "info": {
+    "cronoBu": "This graph shows the number of Cronoanalyses approved by BU.",
+    "cronoResponsible": "The graph shows the number of Chronoanalyses carried out or pending per person responsible.",
+    "lobCondition": "The graph shows the number of chrono-analyses according to the LOB condition.",
+    "conditionLobBu": "The graph shows the average of the LOBs belonging to each BU."
+  }
+}

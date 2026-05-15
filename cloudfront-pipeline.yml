@@ -1,0 +1,573 @@
+trigger: none
+pool:
+  name: Default
+  demands:
+    server-ec2
+
+# Arquivo YAML da pipeline do CloudFront
+resources:
+  pipelines:
+  - pipeline: s3DeployPipeline  # Um nome de referência para a pipeline do S3
+    source: 'Crono Analysis Frontend Deploy To S3'  # Nome exato da pipeline do S3 no Azure DevOps
+    trigger: 
+      true
+
+variables:
+  # Valores padrão para CloudFront
+  DEFAULT_TTL: '86400'
+  MAX_TTL: '31536000'
+  CLOUDFRONT_PRICE_CLASS: 'PriceClass_100'
+  REGION: 'us-east-1'  # Região para o CloudFront (sempre us-east-1)
+  # Variáveis para o domínio personalizado
+  DOMAIN_SUFFIX: 'nexusmulti.com'
+  # Certificado ARN fixo no Parameter Store 
+  CERT_ARN: 'arn:aws:acm:us-east-1:050451405878:certificate/6b505f63-7aa4-4795-bf07-3512dc0a3d35'
+  # ID da Zona Hospedada no Route 53
+  HOSTED_ZONE_ID: 'Z072133330DW738XN95MD'
+  # Parâmetro para mapeamento de distribuições
+  DISTRIBUTIONS_MAPPING_PARAM: '/cloudfront/distribution-mappings'
+  # Configurações para o site
+  INDEX_DOCUMENT: 'index.html'
+  CLOUDFRONT_COMMENT: 'Distribuição CloudFront para frontend Crono Analysis'
+
+steps:
+# Recuperar os artifacts da pipeline anterior
+- download: s3DeployPipeline
+  artifact: CloudFrontConfig
+  displayName: 'Download das configurações do S3'
+
+- task: Bash@3
+  displayName: 'Extrair configurações do S3'
+  inputs:
+    targetType: 'inline'
+    script: |
+      # Definir o caminho do arquivo JSON com as configurações
+      CONFIG_FILE="$(Pipeline.Workspace)/s3DeployPipeline/CloudFrontConfig/cloudfront-info.json"
+      
+      # Verificar se o arquivo existe
+      if [ ! -f "$CONFIG_FILE" ]; then
+        echo "##[error]O arquivo de configuração não existe: $CONFIG_FILE"
+        echo "Verificando diretório:"
+        ls -la "$(Pipeline.Workspace)/s3DeployPipeline/CloudFrontConfig/" || echo "Diretório não encontrado"
+        exit 1
+      fi
+      
+      # Verificar se tem permissão de leitura
+      if [ ! -r "$CONFIG_FILE" ]; then
+        echo "##[error]Sem permissão de leitura para o arquivo: $CONFIG_FILE"
+        exit 1
+      fi
+      
+      # Verificar se o arquivo é válido (JSON)
+      if ! jq . "$CONFIG_FILE" > /dev/null 2>&1; then
+        echo "##[error]O arquivo não é um JSON válido: $CONFIG_FILE"
+        exit 1
+      fi
+      
+      echo "Arquivo de configuração encontrado e validado com sucesso."
+      
+      # Extrair todos os valores e definir como variáveis de pipeline
+      BUCKET_NAME=$(cat $CONFIG_FILE | jq -r '.bucketName')
+      BUCKET_REGION=$(cat $CONFIG_FILE | jq -r '.bucketRegion')
+      S3_URL=$(cat $CONFIG_FILE | jq -r '.websiteUrl')
+      CUSTOM_DOMAIN=$(cat $CONFIG_FILE | jq -r '.customDomain // ""')
+      DOMAIN_PREFIX=$(cat $CONFIG_FILE | jq -r '.domainPrefix // ""')
+      BUILD_BRANCH=$(cat $CONFIG_FILE | jq -r '.buildBranch // ""')
+      BUILD_COMMIT=$(cat $CONFIG_FILE | jq -r '.buildCommit // ""')
+      DEPLOY_TIMESTAMP=$(cat $CONFIG_FILE | jq -r '.deployTimestamp // ""')
+      
+      # Definir como variáveis da pipeline
+      echo "##vso[task.setvariable variable=S3_BUCKET_NAME]$BUCKET_NAME"
+      echo "##vso[task.setvariable variable=S3_BUCKET_REGION]$BUCKET_REGION"
+      echo "##vso[task.setvariable variable=S3_WEBSITE_URL]$S3_URL"
+      echo "##vso[task.setvariable variable=CUSTOM_DOMAIN]$CUSTOM_DOMAIN"
+      echo "##vso[task.setvariable variable=DOMAIN_PREFIX]$DOMAIN_PREFIX"
+      echo "##vso[task.setvariable variable=BUILD_BRANCH]$BUILD_BRANCH"
+      echo "##vso[task.setvariable variable=BUILD_COMMIT]$BUILD_COMMIT"
+      echo "##vso[task.setvariable variable=DEPLOY_TIMESTAMP]$DEPLOY_TIMESTAMP"
+      
+      # Mostrar os valores extraídos no log da pipeline
+      echo "Valores extraídos do arquivo JSON:"
+      echo "Bucket Name: $BUCKET_NAME"
+      echo "Bucket Region: $BUCKET_REGION"
+      echo "S3 URL: $S3_URL"
+      echo "Custom Domain: $CUSTOM_DOMAIN"
+      echo "Domain Prefix: $DOMAIN_PREFIX"
+      echo "Build Branch: $BUILD_BRANCH"
+      echo "Build Commit: $BUILD_COMMIT"
+      echo "Deploy Timestamp: $DEPLOY_TIMESTAMP"
+
+- task: AWSShellScript@1
+  displayName: 'Verificar permissões necessárias'
+  inputs:
+    awsCredentials: 'ServiceConnectionTemposMovimentos'
+    regionName: '$(REGION)'
+    scriptType: 'inline'
+    inlineScript: |
+      set -e
+      
+      # Definir a variável DOMAIN explicitamente
+      DOMAIN="${CUSTOM_DOMAIN}"
+      
+      echo "Verificando permissões com domínio: $DOMAIN"
+
+      if [ -z "$CERT_ARN" ]; then
+        echo "##[error]Nenhum certificado SSL personalizado (CERT_ARN) foi fornecido."
+        exit 1
+      fi
+
+      # Verificar se o DOMAIN está definido
+      if [ -z "$DOMAIN" ]; then
+        echo "##[error]A variável DOMAIN não está definida. CUSTOM_DOMAIN atual: ${CUSTOM_DOMAIN}"
+        exit 1
+      fi
+
+      echo "Verificando se o certificado existe e é válido para o domínio $DOMAIN..."
+
+      echo "Verificando permissões AWS..."
+      
+      # Testar permissão para CloudFront
+      if ! aws cloudfront list-distributions --max-items 1 >/dev/null; then
+        echo "##[error]Sem permissão para listar distribuições CloudFront."
+        exit 1
+      fi
+      
+      # Testar permissão para S3
+      if ! aws s3api list-buckets > /dev/null; then
+        echo "##[error]Sem permissão para listar buckets S3."
+        exit 1
+      fi
+
+      # Testar permissão para ACM
+      if ! aws acm list-certificates --max-items 1 >/dev/null; then
+        echo "##[error]Sem permissão para listar certificados ACM."
+        exit 1
+      fi
+      
+      # Testar permissão para Route 53
+      if ! aws route53 list-hosted-zones --max-items 1 >/dev/null; then
+        echo "##[error]Sem permissão para listar zonas hospedadas no Route 53."
+        exit 1
+      fi
+      
+      # Testar permissão para Parameter Store
+      if ! aws ssm get-parameters-by-path --path "/" --max-items 1 >/dev/null 2>&1; then
+        echo "##[warning]Sem permissão para acessar o Parameter Store. Algumas funcionalidades podem não funcionar corretamente."
+      fi
+      
+      echo "Verificação de permissões concluída com sucesso."
+    failOnStandardError: true
+  continueOnError: false
+
+- task: AWSShellScript@1
+  displayName: 'Validar certificado SSL'
+  inputs:
+    awsCredentials: 'ServiceConnectionTemposMovimentos'
+    regionName: '$(REGION)'
+    scriptType: 'inline'
+    inlineScript: |
+      set -e
+      
+      # Definir a variável DOMAIN explicitamente
+      DOMAIN="${CUSTOM_DOMAIN}"
+      
+      echo "Validando certificado SSL..."
+      echo "DOMAIN: $DOMAIN"
+      CERT_ARN="$(CERT_ARN)"
+      
+      if [ -z "$CERT_ARN" ]; then
+        echo "##[error]Nenhum certificado SSL personalizado (CERT_ARN) foi fornecido."
+        exit 1
+      fi
+      
+      if [ -z "$DOMAIN" ]; then
+        echo "##[error]A variável DOMAIN não está definida. CUSTOM_DOMAIN atual: ${CUSTOM_DOMAIN}"
+        exit 1
+      fi
+      
+      echo "Verificando se o certificado existe e é válido para domínio: $DOMAIN"
+      if ! CERT_INFO=$(aws acm describe-certificate --certificate-arn "$CERT_ARN" 2>&1); then
+        echo "##[error]O ARN do certificado SSL fornecido é inválido ou inacessível."
+        echo "$CERT_INFO"
+        exit 1
+      fi
+      
+      # Verificar status do certificado
+      CERT_STATUS=$(echo "$CERT_INFO" | jq -r '.Certificate.Status')
+      if [ "$CERT_STATUS" != "ISSUED" ]; then
+        echo "##[error]O certificado SSL não está no estado ISSUED (status atual: $CERT_STATUS)."
+        exit 1
+      fi
+      
+      # Verificar se o domínio está coberto pelo certificado
+      DOMAIN_VALIDATED=$(echo "$CERT_INFO" | jq --arg domain "$DOMAIN" '.Certificate.DomainValidationOptions[] | select(.DomainName == $domain or .DomainName == "*.\($domain | split(".")[1:] | join("."))") | .ValidationStatus' -r)
+      if [ "$DOMAIN_VALIDATED" != "SUCCESS" ]; then
+        echo "##[error]O domínio $DOMAIN não está validado neste certificado ou a validação não foi bem-sucedida."
+        exit 1
+      fi
+      
+      echo "Certificado SSL é válido e cobre o domínio $DOMAIN."
+      
+      # Salvar informações do certificado para uso posterior
+      echo "##vso[task.setvariable variable=SSL_CERT_ARN]$CERT_ARN"
+      echo "##vso[task.setvariable variable=SSL_CERT_STATUS]$CERT_STATUS"
+    failOnStandardError: true
+  continueOnError: false
+  
+# ----- INÍCIO DAS ETAPAS DO CLOUDFRONT COM DOMÍNIO PERSONALIZADO -----
+- task: AWSShellScript@1
+  displayName: 'Configurar CloudFront com Domínio Personalizado'
+  inputs:
+    awsCredentials: 'ServiceConnectionTemposMovimentos'
+    regionName: '$(REGION)'
+    scriptType: 'inline'
+    inlineScript: |
+      # Habilita modo de erro estrito - qualquer comando que falhar irá encerrar o script
+      set -e
+      # Habilita modo verboso - imprime todos os comandos executados
+      set -x
+      # Definir valores para CloudFront
+      BUCKET_ORIGIN="${S3_BUCKET_NAME}.s3-website-${S3_BUCKET_REGION}.amazonaws.com"
+      CUSTOM_DOMAIN="${CUSTOM_DOMAIN}"
+      SSL_CERT_ARN="${SSL_CERT_ARN}"
+      DEFAULT_TTL="${DEFAULT_TTL}"
+      MAX_TTL="${MAX_TTL}"
+      CLOUDFRONT_PRICE_CLASS="${CLOUDFRONT_PRICE_CLASS}"
+      INDEX_DOCUMENT="${INDEX_DOCUMENT}"
+      CLOUDFRONT_COMMENT="${CLOUDFRONT_COMMENT}"
+      DISTRIBUTIONS_MAPPING_PARAM="${DISTRIBUTIONS_MAPPING_PARAM}"
+
+      # Exibe as variáveis
+      echo "BUCKET_ORIGIN: ${BUCKET_ORIGIN}"
+      echo "CUSTOM_DOMAIN: ${CUSTOM_DOMAIN}"
+      echo "SSL_CERT_ARN: ${SSL_CERT_ARN}"
+      echo "DEFAULT_TTL: ${DEFAULT_TTL}"
+      echo "MAX_TTL: ${MAX_TTL}"
+      echo "CLOUDFRONT_PRICE_CLASS: ${CLOUDFRONT_PRICE_CLASS}"
+      echo "INDEX_DOCUMENT: ${INDEX_DOCUMENT}"
+      echo "CLOUDFRONT_COMMENT: ${CLOUDFRONT_COMMENT}"
+      echo "DISTRIBUTIONS_MAPPING_PARAM: ${DISTRIBUTIONS_MAPPING_PARAM}"
+
+
+      
+      echo "Configurando CloudFront para bucket $BUCKET_ORIGIN com domínio personalizado $CUSTOM_DOMAIN"
+      
+      # Verificar se já existe uma distribuição para este bucket
+      echo "Verificando se já existe uma distribuição para $BUCKET_ORIGIN..."
+      DISTRIBUTION_ID=$(aws cloudfront list-distributions --query "DistributionList.Items[?Origins.Items[0].DomainName=='$BUCKET_ORIGIN'].Id" --output text)
+      
+      # Criar ou atualizar distribuição CloudFront
+      if [ -z "$DISTRIBUTION_ID" ] || [ "$DISTRIBUTION_ID" == "None" ]; then
+        echo "Nenhuma distribuição encontrada para $BUCKET_ORIGIN. Criando nova distribuição..."
+        
+        echo "Usando certificado SSL personalizado: $SSL_CERT_ARN"
+        VIEWER_CERT_CONFIG="{\"ACMCertificateArn\":\"$SSL_CERT_ARN\",\"SSLSupportMethod\":\"sni-only\",\"MinimumProtocolVersion\":\"TLSv1.2_2021\",\"CertificateSource\":\"acm\"}"
+        ALIASES_CONFIG="{\"Quantity\":1,\"Items\":[\"$CUSTOM_DOMAIN\"]}"
+        
+      # Criar arquivo de configuração CloudFront com um único echo
+      echo '{
+        "CallerReference": "'${S3_BUCKET_NAME}'-'$(date +%Y%m%d%H%M%S)'",
+        "Comment": "'$CLOUDFRONT_COMMENT'",
+        "DefaultRootObject": "'$INDEX_DOCUMENT'",
+        "Aliases": '$ALIASES_CONFIG',
+        "Origins": {
+          "Quantity": 1,
+          "Items": [
+            {
+              "Id": "S3Origin",
+              "DomainName": "'$BUCKET_ORIGIN'",
+              "CustomOriginConfig": {
+                "HTTPPort": 80,
+                "HTTPSPort": 443,
+                "OriginProtocolPolicy": "http-only",
+                "OriginSslProtocols": {
+                  "Quantity": 1,
+                  "Items": ["TLSv1.2"]
+                },
+                "OriginReadTimeout": 30,
+                "OriginKeepaliveTimeout": 5
+              }
+            }
+          ]
+        },
+        "DefaultCacheBehavior": {
+          "TargetOriginId": "S3Origin",
+          "ForwardedValues": {
+            "QueryString": false,
+            "Cookies": { "Forward": "none" },
+            "Headers": { "Quantity": 0 },
+            "QueryStringCacheKeys": { "Quantity": 0 }
+          },
+          "TrustedSigners": { "Enabled": false, "Quantity": 0 },
+          "ViewerProtocolPolicy": "redirect-to-https",
+          "MinTTL": 0,
+          "DefaultTTL": '$DEFAULT_TTL',
+          "MaxTTL": '$MAX_TTL',
+          "Compress": true
+        },
+        "CacheBehaviors": { "Quantity": 0 },
+        "CustomErrorResponses": {
+          "Quantity": 2,
+          "Items": [
+            {
+              "ErrorCode": 403,
+              "ResponsePagePath": "/'$INDEX_DOCUMENT'",
+              "ResponseCode": "200",
+              "ErrorCachingMinTTL": 300
+            },
+            {
+              "ErrorCode": 404,
+              "ResponsePagePath": "/'$INDEX_DOCUMENT'",
+              "ResponseCode": "200",
+              "ErrorCachingMinTTL": 300
+            }
+          ]
+        },
+        "PriceClass": "'$CLOUDFRONT_PRICE_CLASS'",
+        "Enabled": true,
+        "ViewerCertificate": '$VIEWER_CERT_CONFIG',
+        "HttpVersion": "http2",
+        "IsIPV6Enabled": true
+      }' > cloudfront-config.json
+        
+        # Verificar se o JSON é válido
+        echo "Configuração CloudFront gerada:"
+        cat cloudfront-config.json
+        
+        # Tentar criar nova distribuição
+        echo "Criando distribuição CloudFront..."
+        RESULT=$(aws cloudfront create-distribution --distribution-config file://cloudfront-config.json)
+        DISTRIBUTION_ID=$(echo $RESULT | jq -r '.Distribution.Id')
+        DISTRIBUTION_DOMAIN=$(echo $RESULT | jq -r '.Distribution.DomainName')
+        
+        echo "Nova distribuição CloudFront criada com sucesso!"
+        echo "- ID: $DISTRIBUTION_ID"
+        echo "- Domain CloudFront: $DISTRIBUTION_DOMAIN"
+        echo "- Domínio personalizado: $CUSTOM_DOMAIN"
+        
+        # Atualizar ou criar o parâmetro de mapeamento no Parameter Store
+        echo "Atualizando mapeamento de distribuições no Parameter Store..."
+        EXISTING_MAPPING=$(aws ssm get-parameter --name $DISTRIBUTIONS_MAPPING_PARAM --query "Parameter.Value" --output text 2>/dev/null || echo "{}")
+        if [ "$EXISTING_MAPPING" == "" ]; then
+          EXISTING_MAPPING="{}"
+        fi
+        
+        # Adicionar ou atualizar o mapeamento para este domínio
+        UPDATED_MAPPING=$(echo $EXISTING_MAPPING | jq --arg domain "$CUSTOM_DOMAIN" --arg distId "$DISTRIBUTION_ID" --arg distDomain "$DISTRIBUTION_DOMAIN" --arg bucket "${S3_BUCKET_NAME}" '. + {($domain): {"distributionId": $distId, "distributionDomain": $distDomain, "bucket": $bucket, "lastUpdated": "'$(date -u +"%Y-%m-%dT%H:%M:%SZ")'"}}')
+        
+        # Armazenar o mapeamento atualizado no Parameter Store
+        aws ssm put-parameter --name $DISTRIBUTIONS_MAPPING_PARAM --type String --value "$UPDATED_MAPPING" --overwrite || echo "Aviso: Não foi possível atualizar o mapeamento no Parameter Store."
+      else
+        echo "Distribuição existente encontrada para $BUCKET_ORIGIN (ID: $DISTRIBUTION_ID)"
+        
+        # Obter informações da distribuição existente
+        DISTRIBUTION_INFO=$(aws cloudfront get-distribution --id $DISTRIBUTION_ID)
+        DISTRIBUTION_CONFIG=$(echo $DISTRIBUTION_INFO | jq '.Distribution.DistributionConfig')
+        ETAG=$(echo $DISTRIBUTION_INFO | jq -r '.ETag')
+        DISTRIBUTION_DOMAIN=$(echo $DISTRIBUTION_INFO | jq -r '.Distribution.DomainName')
+        
+        echo "Distribuição CloudFront existente:"
+        echo "- ID: $DISTRIBUTION_ID"
+        echo "- Domain CloudFront: $DISTRIBUTION_DOMAIN"
+        echo "- Domínio personalizado solicitado: $CUSTOM_DOMAIN"
+        
+        # Verificar se precisamos atualizar o certificado SSL
+        echo "Verificando se o certificado SSL precisa ser atualizado..."
+        CURRENT_CERT=$(echo $DISTRIBUTION_CONFIG | jq -r '.ViewerCertificate.ACMCertificateArn // empty')
+        
+        if [ "$CURRENT_CERT" != "$SSL_CERT_ARN" ]; then
+          echo "Atualizando certificado SSL para: $SSL_CERT_ARN"
+          DISTRIBUTION_CONFIG=$(echo $DISTRIBUTION_CONFIG | jq \
+            --arg cert "$SSL_CERT_ARN" \
+            '.ViewerCertificate = {"ACMCertificateArn":$cert,"SSLSupportMethod":"sni-only","MinimumProtocolVersion":"TLSv1.2_2021","CertificateSource":"acm"}')
+        else
+          echo "Certificado SSL já está atualizado."
+        fi
+        
+        # Verificar se o domínio personalizado já está configurado
+        CURRENT_ALIASES=$(echo $DISTRIBUTION_CONFIG | jq '.Aliases.Items // []')
+        if ! echo $CURRENT_ALIASES | jq -e --arg domain "$CUSTOM_DOMAIN" 'contains([$domain])' > /dev/null; then
+          echo "Adicionando domínio personalizado $CUSTOM_DOMAIN aos aliases..."
+          DISTRIBUTION_CONFIG=$(echo $DISTRIBUTION_CONFIG | jq \
+            --arg domain "$CUSTOM_DOMAIN" \
+            '.Aliases.Quantity = (.Aliases.Items | length + 1) | .Aliases.Items = (.Aliases.Items + [$domain])')
+        else
+          echo "Domínio personalizado já está configurado nos aliases."
+        fi
+        
+        # Atualizar campos relevantes - usando --argjson para números e --arg para strings
+        UPDATED_CONFIG=$(echo $DISTRIBUTION_CONFIG | jq \
+          --arg comment "$CLOUDFRONT_COMMENT" \
+          --argjson defaultTtl $DEFAULT_TTL \
+          --argjson maxTtl $MAX_TTL \
+          --arg priceClass "$CLOUDFRONT_PRICE_CLASS" \
+          '.Comment = $comment | .DefaultCacheBehavior.DefaultTTL = $defaultTtl | .DefaultCacheBehavior.MaxTTL = $maxTtl | .PriceClass = $priceClass')
+        
+        # Verificar se temos tratamento de erro 403 configurado
+        HAS_403=$(echo $UPDATED_CONFIG | jq '.CustomErrorResponses.Items[] | select(.ErrorCode == 403)')
+        if [ -z "$HAS_403" ]; then
+          echo "Adicionando tratamento para erro 403..."
+          UPDATED_CONFIG=$(echo $UPDATED_CONFIG | jq --arg indexDoc "$INDEX_DOCUMENT" \
+        '.CustomErrorResponses.Items += [{"ErrorCode": 403, "ResponsePagePath": ("/" + $indexDoc), "ResponseCode": "200", "ErrorCachingMinTTL": 300}] | .CustomErrorResponses.Quantity = (.CustomErrorResponses.Items | length)')
+        fi
+        
+        # Salvar configuração atualizada
+        echo "Configuração atualizada:"
+        echo $UPDATED_CONFIG > updated-config.json
+        cat updated-config.json
+        
+        # Atualizar distribuição
+        echo "Atualizando distribuição CloudFront..."
+        aws cloudfront update-distribution --id $DISTRIBUTION_ID --distribution-config file://updated-config.json --if-match $ETAG 2>&1
+        
+        # Atualizar ou criar o parâmetro de mapeamento no Parameter Store
+        echo "Atualizando mapeamento de distribuições no Parameter Store..."
+        EXISTING_MAPPING=$(aws ssm get-parameter --name $DISTRIBUTIONS_MAPPING_PARAM --query "Parameter.Value" --output text 2>/dev/null || echo "{}")
+        if [ "$EXISTING_MAPPING" == "" ]; then
+          EXISTING_MAPPING="{}"
+        fi
+        
+        # Adicionar ou atualizar o mapeamento para este domínio
+        CURRENT_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+        UPDATED_MAPPING=$(echo $EXISTING_MAPPING | jq --arg domain "$CUSTOM_DOMAIN" --arg distId "$DISTRIBUTION_ID" --arg distDomain "$DISTRIBUTION_DOMAIN" --arg bucket "${S3_BUCKET_NAME}" --arg date "$CURRENT_DATE" '. + {($domain): {"distributionId": $distId, "distributionDomain": $distDomain, "bucket": $bucket, "lastUpdated": $date}}')
+
+        # Armazenar o mapeamento atualizado no Parameter Store
+        aws ssm put-parameter --name $DISTRIBUTIONS_MAPPING_PARAM --type String --value "$UPDATED_MAPPING" --overwrite || echo "Aviso: Não foi possível atualizar o mapeamento no Parameter Store."
+      fi
+      
+      # Definir variável para uso posterior
+      echo "##vso[task.setvariable variable=CLOUDFRONT_DOMAIN]$DISTRIBUTION_DOMAIN"
+      echo "##vso[task.setvariable variable=CLOUDFRONT_ID]$DISTRIBUTION_ID"
+      
+      # Criar arquivo de metadata com informações
+      echo "{\"bucket\": \"${S3_BUCKET_NAME}\", \"cloudfrontId\": \"$DISTRIBUTION_ID\", \"cloudfrontDomain\": \"$DISTRIBUTION_DOMAIN\", \"customDomain\": \"$CUSTOM_DOMAIN\"}" > $(Build.ArtifactStagingDirectory)/deployment-info.json
+      
+      # Tentar invalidar cache
+      echo "Invalidando cache CloudFront..."
+      aws cloudfront create-invalidation --distribution-id $DISTRIBUTION_ID --paths "/*" 2>&1 || echo "Aviso: Não foi possível invalidar o cache CloudFront"
+    failOnStandardError: false
+  continueOnError: true
+
+# ----- CONFIGURAR DNS NO ROUTE 53 DE FORMA TOTALMENTE AUTOMATIZADA -----
+- task: AWSShellScript@1
+  displayName: 'Configurar DNS no Route 53 (Automático)'
+  inputs:
+    awsCredentials: 'ServiceConnectionTemposMovimentos'
+    regionName: '$(REGION)'
+    scriptType: 'inline'
+    inlineScript: |
+      set -e
+      
+      HOSTED_ZONE_ID="${HOSTED_ZONE_ID}"
+      CUSTOM_DOMAIN="${CUSTOM_DOMAIN}"
+      CLOUDFRONT_DOMAIN="${CLOUDFRONT_DOMAIN}"
+      
+      echo "Configurando DNS automaticamente no Route 53..."
+      echo "Zona hospedada: $HOSTED_ZONE_ID"
+      echo "Domínio personalizado: $CUSTOM_DOMAIN"
+      echo "Distribuição CloudFront: $CLOUDFRONT_DOMAIN"
+      
+      # Verificar se o HOSTED_ZONE_ID é válido
+      if ! aws route53 get-hosted-zone --id $HOSTED_ZONE_ID > /dev/null; then
+        echo "##[error]ID de zona hospedada inválido: $HOSTED_ZONE_ID"
+        exit 1
+      fi
+      
+      # Criar batch de alterações no formato JSON
+      cat > route53-changes.json << EOL
+      {
+        "Comment": "Atualizando registro DNS para o domínio $CUSTOM_DOMAIN",
+        "Changes": [
+          {
+            "Action": "UPSERT",
+            "ResourceRecordSet": {
+              "Name": "$CUSTOM_DOMAIN.",
+              "Type": "CNAME",
+              "TTL": 300,
+              "ResourceRecords": [
+                {
+                  "Value": "$CLOUDFRONT_DOMAIN"
+                }
+              ]
+            }
+          }
+        ]
+      }
+      EOL
+      
+      echo "Configuração do Route 53 gerada:"
+      cat route53-changes.json
+      
+      # Aplicar alterações no Route 53
+      echo "Aplicando alterações no Route 53..."
+      CHANGE_RESULT=$(aws route53 change-resource-record-sets --hosted-zone-id $HOSTED_ZONE_ID --change-batch file://route53-changes.json)
+      CHANGE_ID=$(echo $CHANGE_RESULT | jq -r '.ChangeInfo.Id')
+      CHANGE_STATUS=$(echo $CHANGE_RESULT | jq -r '.ChangeInfo.Status')
+      
+      echo "Alteração de DNS solicitada com sucesso:"
+      echo "Change ID: $CHANGE_ID"
+      echo "Status inicial: $CHANGE_STATUS"
+      
+      # Opcional: Aguardar até que a alteração seja propagada (INSYNC)
+      echo "Aguardando propagação das alterações DNS (pode levar alguns minutos)..."
+      while [ "$CHANGE_STATUS" != "INSYNC" ]; do
+        echo "Status atual: $CHANGE_STATUS - Aguardando..."
+        sleep 30
+        CHANGE_INFO=$(aws route53 get-change --id $CHANGE_ID)
+        CHANGE_STATUS=$(echo $CHANGE_INFO | jq -r '.ChangeInfo.Status')
+      done
+      
+      echo "Configuração de DNS concluída e propagada (Status: $CHANGE_STATUS)"
+      
+      # Registrar detalhes da configuração DNS para referência
+      echo "Criando registro de configuração DNS..."
+      DNS_INFO=$(cat << EOL
+      {
+        "domainName": "$CUSTOM_DOMAIN",
+        "recordType": "CNAME",
+        "recordValue": "$CLOUDFRONT_DOMAIN",
+        "hostedZoneId": "$HOSTED_ZONE_ID",
+        "changeId": "$CHANGE_ID",
+        "status": "$CHANGE_STATUS",
+        "timestamp": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+      }
+      EOL
+      )
+      echo "$DNS_INFO" > $(Build.ArtifactStagingDirectory)/dns-info.json
+      
+      # Definir variável para uso posterior
+      echo "##vso[task.setvariable variable=DNS_CHANGE_ID]$CHANGE_ID"
+      echo "##vso[task.setvariable variable=DNS_STATUS]$CHANGE_STATUS"
+    failOnStandardError: true
+  continueOnError: false
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publicar informações do deployment'
+  inputs:
+    pathToPublish: '$(Build.ArtifactStagingDirectory)'
+    artifactName: 'deployment-info'
+    publishLocation: 'Container'
+  condition: succeeded()
+
+- task: Bash@3
+  displayName: 'Resumo do Deployment'
+  inputs:
+    targetType: 'inline'
+    script: |
+      echo "==============================================================="
+      echo "Deployment concluído com sucesso!"
+      echo "==============================================================="
+      echo "Informações de Deployment:"
+      echo "---------------------------------------------------------------"
+      echo "S3 Bucket: ${S3_BUCKET_NAME}"
+      echo "S3 Website URL: ${S3_WEBSITE_URL}"
+      echo "CloudFront URL: https://${CLOUDFRONT_DOMAIN}"
+      echo "Domínio personalizado: https://${CUSTOM_DOMAIN}"
+      echo "DNS configurado: Sim (Change ID: ${DNS_CHANGE_ID}, Status: ${DNS_STATUS})"
+      echo "---------------------------------------------------------------"
+      echo "Notas importantes:"
+      echo "- A propagação da distribuição CloudFront pode levar de 5 a 30 minutos."
+      echo "- Se você encontrar erros 403 inicialmente, aguarde alguns minutos."
+      echo "- A propagação DNS global pode levar até 24 horas para ser concluída."
+      echo "==============================================================="
+  condition: succeeded()

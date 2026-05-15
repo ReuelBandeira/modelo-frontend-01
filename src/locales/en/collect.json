@@ -1,0 +1,113 @@
+{
+  "sample": {
+    "numberMask": "99.99"
+  },
+  "header": {
+    "project": "Chronoanalysis",
+    "subProject": "Data collection",
+    "title": "Data collect",
+    "viewTitle": "View collection data"
+  },
+  "alerts": {
+    "success": {
+      "edit": "Collection successfully edited!"
+    }
+  },
+  "cards": {
+    "amplitudeAlert": {
+      "title": "There are post(s) with amplitude greater than 3.0",
+      "card": "Amplitude greater than 3.0"
+    },
+    "dataRequest": {
+      "title": "Request data",
+      "product": "Main product",
+      "workInstruction": "Work instructions",
+      "cronoReview": "Review of chronoanalysis",
+      "cronoRequest": "Responsible for the request",
+      "cronoDeadline": "Deadline"
+    },
+    "dataCollect": {
+      "title": "Collection data",
+      "studyOver": "Study carried out during",
+      "shift": "Shift",
+      "studyReview": "Study review",
+      "production": "Production"
+    },
+    "workstation": {
+      "title": "Workstation",
+      "postData": {
+        "title": "Post data",
+        "lineHc": "Line HC",
+        "qtdPosts": "Number of posts",
+        "effi": "Efficiency"
+      },
+      "operatorData": "Operator data",
+      "registration": "Registration",
+      "operator": "Operator",
+      "observations": "Observations",
+      "observation": "Observation",
+      "description": "Description",
+      "samples": "Samples",
+      "sample": "Sample",
+      "inside": "Inside discard",
+      "outside": "Outside disposal",
+      "freqProduct": {
+        "title": "Frequency",
+        "subtitle": "Calculated value: "
+      },
+      "subtitlesDesc": "Green indicates a variation of up to 10% from the average and red indicates a variation of more than 10% from the average.",
+      "timeSummary": {
+        "title": "Summary of timed times",
+        "maximum": "Maximum",
+        "minimum": "Minimum",
+        "amplitude": "Amplitude",
+        "standardDeviation": "Standard deviation",
+        "average": "Average",
+        "averageTime": "Average time",
+        "standardTime": "Standardized time"
+      }
+    },
+    "yield": {
+      "title": "Yield Data"
+    },
+    "formButtons": {
+      "cancel": "Cancel",
+      "save": "Save",
+      "viewSummaryAndSend": "View summary and send",
+      "tooltip": "Please fill in all fields correctly"
+    }
+  },
+  "modal": {
+    "summaryModal": {
+      "title": "Collection summary",
+      "button": {
+        "submit": "Submit for evaluation"
+      },
+      "cards": {
+        "subtitleOne": "Headcount",
+        "subtitleTwo": "General data",
+        "support": "SUPPORT",
+        "monitor": "MONITOR",
+        "lineFiller": "LINE FILLER",
+        "areaKit": "ÁREA KIT",
+        "totalLineHc": "TOTAL LINE HC",
+        "totalHc": "TOTAL HC",
+        "totalPosts": "TOTAL NUMBER OF POSTS",
+        "totalOperatingTime": "TOTAL OPERATING TIME"
+      },
+      "flag": {
+        "average": "(Average)"
+      },
+      "amplitudeAlert": {
+        "title": "Amplitude greater than 3 seconds",
+        "description": "The data shows stations with an amplitude of more than 3 seconds. Do you want to continue sending the data?"
+      },
+      "toast": {
+        "success": "Collection successfully sent!"
+      }
+    }
+  },
+  "masks": {
+    "sample": "00.00"
+  }
+}

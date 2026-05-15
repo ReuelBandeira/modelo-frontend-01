@@ -1,0 +1,47 @@
+{
+  "title": "New request",
+  "requestData": {
+    "title": "Request data",
+    "form": {
+        "center": "Center",
+        "mainProduct": "Main product",
+        "workInstruction": "WorkInstruction",
+        "itReview": "IT Review",
+        "responsible": "Responsible for the request",
+        "deadline": "Deadline",
+        "cronoReview": "Review of chronoanalysis",
+        "post": "Workstation",
+        "description": "Request description"
+    },
+    "yup": {
+      "required": "Required field"
+    },
+    "tooltip": {
+      "postNotSelected": "This location was not selected for a new collection."
+    },
+    "alert": {
+      "draft": {
+        "title": "There is a draft AV/NAV file",
+        "subTitle": "Upon completion of a new time study for this station, the existing AV/NAV study will be automatically cancelled. Do you wish to continue?"
+      },
+      "realized": {
+        "title": "There is an AV/NAV performed",
+        "subTitle": "Upon completion of a new time study for this station, the existing AV/NAV study will be automatically obsolete. Do you wish to continue?"
+      },
+      "yes": "Yes",
+      "no": "No",
+      "error": "There is already a request in progress for this review of Chronoanalysis.",
+      "sucess": "Saved successfully!"
+    },
+    "workplace": "Workplace",
+    "tableWorkplaces": {
+      "position": "Position",
+      "ativity": "Ativity",
+      "description": "Description"
+    },
+    "bt": {
+      "save": "Save",
+      "cancel": "Cancel"
+    }
+  }
+}

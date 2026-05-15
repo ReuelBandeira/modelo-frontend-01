@@ -1,0 +1,100 @@
+{
+  "header": {
+    "project": "Cronoanálise",
+    "title": "Lista de cronoanálises",
+    "button": "Nova solicitação"
+  },
+  "emptyState": {
+    "noRegistered": {
+      "title": "Nenhuma solicitação disponível",
+      "description": "Para começar o workflow, clique no botão abaixo",
+      "button": "Nova solicitação"
+    }
+  },
+  "filters": {
+    "form": {
+      "fields": {
+        "productCode": "Código do produto",
+        "workInstruction": "Instrução de trabalho",
+        "status": "Status"
+      },
+      "labels": {
+        "filter": "Filtro",
+        "search": "Pesquisar",
+        "status": "Selecione um status"
+      }
+    }
+  },
+  "alerts": {
+    "success": {
+      "create": "Solicitação criada com sucesso!",
+      "edit": "Solicitação editada com sucesso!",
+      "cancel": "Solicitação cancelada com sucesso!",
+      "warning": {
+        "description": "Será criada uma solicitação de cronoanálise para o produto",
+        "continue": "Deseja continuar?"
+      }
+    }
+  },
+  "modals": {
+    "title": {
+      "create": "Nova solicitação",
+      "edit": "Editar solicitação",
+      "preview": "Detalhes",
+      "view": "Visualizar solicitação",
+      "cancellation": "Cancelamento da solicitação",
+      "breadcrumb": "Cronoanálise"
+    },
+    "form": {
+      "labelBranch": "Centro",
+      "labelProduct": "Produto principal",
+      "labelWorkInstruction": "Instrução de trabalho",
+      "labelITReview": "Revisão da IT",
+      "labelResponsible": "Responsável pela coleta",
+      "labelDeadline": "Data limite",
+      "labelJustification": "Justificativa",
+      "labelDescription": "Descrição",
+      "labelDescriptionRequest": "Descrição da solicitação",
+      "labelJustificationCancelRequest": "Justificativa do cancelamento"
+    }
+  },
+  "table": {
+    "headers": {
+      "product": "Produto",
+      "workInstruction": "Instrução de trabalho",
+      "ITReview": "Revisão da IT",
+      "studyReview": "Revisão de estudo",
+      "deadline": "Data limite",
+      "status": "Status",
+      "actions": "Ações"
+    },
+    "actions": {
+      "visualize": "Visualizar",
+      "edit": "Editar",
+      "cancel": "Cancelar"
+    }
+  },
+  "validations": {
+    "form": {
+      "required": "Campo obrigatório",
+      "invalidDate": "A data é inválida",
+      "earlierDate": "A data não pode ser anterior ao dia de hoje",
+      "duplicated": "Solicitação existente para esta revisão da IT",
+      "noPosts": "Esta instrução de trabalho não possui postos"
+    }
+  },
+  "feedback": {
+    "noOptions": "Produto não encontrado!",
+    "notFound": "Instrução de trabalho não encontrada!"
+  },
+  "status": {
+    "collectingData": "Coletar dados",
+    "inCollection": "Em coleta",
+    "waitingForApproval": "Aguardando aprovação",
+    "approved": "Aprovada",
+    "cancelled": "Cancelada",
+    "failed": "Reprovada",
+    "indelay": "Em atraso",
+    "obsolete": "Obsoleta"
+  }
+}

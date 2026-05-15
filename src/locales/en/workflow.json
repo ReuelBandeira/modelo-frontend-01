@@ -1,0 +1,42 @@
+{
+  "title": "Workflow status",
+  "description": "Follow-up of all stages of this chronoanalysis",
+  "subtitles": {
+    "user": "Collector",
+    "date": "Date"
+  },
+  "actions": {
+    "request": "Request",
+    "dataCollect": "Collecting data",
+    "validate": "Evaluation"
+  },
+  "status": {
+    "dataCollect": "Collecting data",
+    "inCollect": "In collection",
+    "cancel": "Canceled",
+    "overdueCollect": "Delayed collection",
+    "awaitingValidate": "Waiting for evaluation",
+    "overdueValidate": "Overdue evaluation",
+    "failed": "Failed",
+    "approved": "Approved",
+    "result": "Results",
+    "obsolete": "Obsolete",
+    "AVNAVPerformed": "AV/NAV performed",
+    "at": "at",
+    "station": "station(s)"
+  },
+  "tag": "Previous failure",
+  "button": "See history",
+  "table": {
+    "title": "History",
+    "tabCrono": "Chronoanalysis",
+    "tabAvNav": "AV/NAV",
+    "headers": {
+      "stage": "Stage",
+      "post": "Posts",
+      "revCron": "Chrono review",
+      "responsibleUser": "Responsible user",
+      "date": "Date"
+    }
+  }
+}

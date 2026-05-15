@@ -1,0 +1,42 @@
+{
+  "title": "Status do workflow",
+  "description": "Acompanhamento de todas as estapas dessa cronoanálise",
+  "subtitles": {
+    "user": "Coletor",
+    "date": "Data"
+  },
+  "actions": {
+    "request": "Solicitação",
+    "dataCollect": "Coletar dados",
+    "validate": "Avaliação"
+  },
+  "status": {
+    "dataCollect": "Coletar dados",
+    "inCollect": "Em coleta",
+    "cancel": "Cancelada",
+    "overdueCollect": "Coleta em atraso",
+    "awaitingValidate": "Aguardando avaliação",
+    "overdueValidate": "Avaliação em atraso",
+    "failed": "Reprovada",
+    "approved": "Aprovada",
+    "result": "Resultado",
+    "obsolete": "Obsoleta",
+    "AVNAVPerformed": "AV/NAV realizada",
+    "at": "em",
+    "station": "posto(s)"
+  },
+  "tag": "Reprovação anterior",
+  "button": "Ver histórico",
+  "table": {
+    "title": "Histórico",
+    "tabCrono": "Cronoanálise",
+    "tabAvNav": "AV/NAV",
+    "headers": {
+      "stage": "Fase",
+      "post": "Postos",
+      "revCron": "Revisão da crono",
+      "responsibleUser": "Usuário responsável",
+      "date": "Data"
+    }
+  }
+}

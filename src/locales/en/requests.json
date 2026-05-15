@@ -1,0 +1,100 @@
+{
+  "header": {
+    "project": "Chronoanalysis",
+    "title": "List of chronoanalyses",
+    "button": "New request"
+  },
+  "emptyState": {
+    "noRegistered": {
+      "title": "No request available",
+      "description": "To start the workflow, click on the button below",
+      "button": "New request"
+    }
+  },
+  "filters": {
+    "form": {
+      "fields": {
+        "productCode": "Product code",
+        "workInstruction": "Work instruction",
+        "status": "Status"
+      },
+      "labels": {
+        "filter": "Filter",
+        "search": "Search",
+        "status": "Select a status"
+      }
+    }
+  },
+  "alerts": {
+    "success": {
+      "create": "Request created successfully!",
+      "edit": "Request successfully edited!",
+      "cancel": "Request successfully canceled!",
+      "warning": {
+        "description": "A chronoanalysis request will be created for the product",
+        "continue": "Wish to continue?"
+      }
+    }
+  },
+  "modals": {
+    "title": {
+      "create": "New request",
+      "edit": "Edit request",
+      "preview": "Details",
+      "view": "View request",
+      "cancellation": "Cancel request",
+      "breadcrumb": "Chronoanalysis"
+    },
+    "form": {
+      "labelBranch": "Center",
+      "labelProduct": "Main product",
+      "labelWorkInstruction": "Work instruction",
+      "labelITReview": "IT Review",
+      "labelResponsible": "Responsible for collection",
+      "labelDeadline": "Deadline",
+      "labelJustification": "Justification",
+      "labelDescription": "Description",
+      "labelDescriptionRequest": "Description of request",
+      "labelJustificationCancelRequest": "Justification for cancellation"
+    }
+  },
+  "table": {
+    "headers": {
+      "product": "Product",
+      "workInstruction": "Work instruction",
+      "ITReview": "IT Review",
+      "studyReview": "Study review",
+      "deadline": "Deadline",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "actions": {
+      "visualize": "View",
+      "edit": "Edit",
+      "cancel": "Cancel"
+    }
+  },
+  "validations": {
+    "form": {
+      "required": "Required field",
+      "invalidDate": "The date is invalid",
+      "earlierDate": "The date must not be before today",
+      "duplicated": "Existing request for this IT revision",
+      "noPosts": "This work instruction has no posts"
+    }
+  },
+  "feedback": {
+    "noOptions": "Product not found!",
+    "notFound": "Work instruction not found!"
+  },
+  "status": {
+    "collectingData": "Collect data",
+    "inCollection": "In collection",
+    "waitingForApproval": "Waiting for approval",
+    "approved": "Approved",
+    "cancelled": "Canceled",
+    "failed": "Failed",
+    "indelay": "Overdue",
+    "obsolete": "Obsolete"
+  }
+}
